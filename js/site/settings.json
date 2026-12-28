@@ -1,0 +1,42 @@
+{
+  "preset": {
+    "name": "Presets",
+    "help": "A preset sets everything below, and the tempo and note, in one go. Start with the one that sounds like your group, then change whatever you like. The name turns to “Your own mix” once you do."
+  },
+  "beats": {
+    "name": "Beats in a line",
+    "help": "A beat is one tap of the drum, and each syllable gets one. This sets how many beats go by before a new line starts. When every line is the same length, a group settles into the pattern within a line or two and stops having to count. Eight suits most English. Choose fewer for short breaths, children or a slow tempo, and more if the text has long phrases that sound chopped up."
+  },
+  "pace": {
+    "name": "Line length",
+    "help": "Sentences are never all the same length, so something has to give. “Even” makes every line the same number of beats and fills the gap by holding the last syllable, shown as –, and leaving a beat to breathe, shown as ○. It is the easiest to follow, because the next line always starts when you expect it. “Flowing” ends the line where the phrase ends and gives you one beat to breathe. It sounds closer to speech, but people have to watch the sheet."
+  },
+  "newlines": {
+    "name": "Line breaks",
+    "help": "The text you paste has its own line breaks. In a poem they matter. In an email or a license they are only where the page ran out. “Keep in poems” looks at the text and decides for you. If it guesses wrong, choose “Always keep” to start a new chant line at every break, or “Ignore” to run the text together and break it wherever chanting is easiest."
+  },
+  "dots": {
+    "name": "Dots in words",
+    "help": "A dot shows where one beat ends and the next begins inside a word, as in com·pas·sion. It stops half the room from singing two notes while the other half sings three. Dots on every word make a page hard to read, so normally only the longer words get them. Turn them on everywhere for a first try with a new text, or off once people know it."
+  },
+  "view": {
+    "name": "Layout",
+    "help": "“Lines” looks like an ordinary page, and is what most people should chant from. “Grid” gives each beat its own column, so you can see exactly which syllable falls on which tap of the drum. Use it to learn a tricky passage, to check the rhythm, or to teach someone how this works."
+  },
+  "voice": {
+    "name": "Reading voice",
+    "help": "These are the voices your device came with, used by the reading robot. The ones that sound most like robots are at the top, because a flat voice is closer to chanting than an expressive one. Your phone and your laptop will offer different lists."
+  },
+  "bpm": {
+    "name": "Tempo",
+    "help": "Tempo is how fast the drum goes, in beats a minute. As each beat is a syllable, it is also how fast you have to say the words. Around 90 is comfortable for people seeing the text for the first time. Go down to 60 for something solemn. Go above 120 only when everybody knows the words, which is when fast chanting gets exciting. You can change it while chanting."
+  },
+  "tone": {
+    "name": "Note",
+    "help": "Everyone chants on one note, and it does not matter which. A hum gives the room a note to match, so people do not spend the first page searching for each other. Low suits deep voices, high suits light ones, and middle is the compromise. People can also sing the same note an octave up or down. The chanting robot sings on this note too."
+  },
+  "robots": {
+    "name": "The two robots",
+    "help": "The reading robot says each line in your device’s own voice, so you can hear how the words go, but it does not keep the beat. The chanting robot sings every syllable on one note, in time with the drum, so you can chant along with it. It is an experiment: the voice is built from scratch in your browser, it sounds like 1980, and it will mispronounce some names."
+  }
+}

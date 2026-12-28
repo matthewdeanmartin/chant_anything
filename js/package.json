@@ -45,9 +45,11 @@
   },
   "devDependencies": {
     "@types/node": "26.6.12",
+    "@uswds/uswds": "3.14.0",
     "axe-core": "4.14.1",
     "playwright": "1.66.1",
     "prettier": "3.10.3",
+    "sass": "2.3.0",
     "typescript": "7.1.2"
   }
 }

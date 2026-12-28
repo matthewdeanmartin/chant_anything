@@ -12,7 +12,7 @@ from chant_anything import chant
 ROOT = Path(__file__).parent.parent
 FONT = ROOT / "chant_anything" / "fonts" / "GentiumBookPlus-Regular.ttf"
 SITE = ROOT / "js" / "site"
-PAPER, INK, FAINT, MARK = "#fbfcfa", "#18231f", "#56645e", "#17694f"
+PAPER, INK, FAINT, MARK = "#ffffff", "#1b1b1b", "#565c65", "#0f6460"
 MARGIN = 90
 LINES = 4
 
@@ -47,11 +47,11 @@ def card(name: str, heading: str, text: str) -> None:
 
 
 def main() -> None:
-    """Draw a card for the home page and one for each preset."""
-    samples = json.loads((SITE / "samples.json").read_text(encoding="utf-8"))
-    card("home", "Chant Anything", samples[0]["text"].partition(" ")[2])
-    for sample in samples:
-        card(sample["slug"], sample["heading"], sample["text"])
+    """Draw a card for the home page and one for each text."""
+    texts = json.loads((SITE / "texts.json").read_text(encoding="utf-8"))
+    card("home", "Chant Anything", texts[0]["text"].partition(" ")[2])
+    for text in texts:
+        card(text["slug"], text["heading"], text["text"])
 
 
 if __name__ == "__main__":

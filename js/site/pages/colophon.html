@@ -1,11 +1,5 @@
 <h1>Colophon</h1>
-<p>How this site is made, and what it does with your text.</p>
-<h2>Privacy</h2>
-<p>
-  Your text is never sent anywhere. There are no cookies, trackers or outside requests. The page keeps your
-  text and settings in this browser’s storage. A copied link holds the text after a <code>#</code>, which
-  browsers do not send to the server. The robot voice uses only voices installed on your device.
-</p>
+<p>How this site is made.</p>
 <h2>Sources</h2>
 <dl>
   <dt>Syllables</dt>
@@ -18,26 +12,37 @@
       >short list of Buddhist terms</a
     >, and estimates for the rest
   </dd>
-  <dt>Dhammapada</dt>
+  <dt>Texts</dt>
   <dd>
-    F. Max Müller’s translation, from <a href="https://www.gutenberg.org/ebooks/2017">Project Gutenberg</a>
+    Old translations and other works in the public domain, and license texts from
+    <a href="https://spdx.org/licenses/">SPDX</a>. Each <a href="../texts/">text</a> names its source.
   </dd>
   <dt>Credits</dt>
   <dd><a href="../ai/">People and models</a>, also as <a href="../humans.txt">humans.txt</a></dd>
 </dl>
-<h2>Type and sound</h2>
+<h2>Design and sound</h2>
 <dl>
-  <dt>Text</dt>
+  <dt>Design system</dt>
+  <dd>
+    <a href="https://designsystem.digital.gov/">U.S. Web Design System</a> {{uswds}}, squeezed. This is not a government
+    site.
+  </dd>
+  <dt>Chant sheet</dt>
   <dd>The best book face your device has: Charter, Iowan Old Style or Georgia</dd>
   <dt>PDFs and share cards</dt>
   <dd><a href="https://software.sil.org/gentium/">Gentium Book Plus</a></dd>
   <dt>Drum, bell and hum</dt>
   <dd>Made in the browser with Web Audio; there are no recordings</dd>
+  <dt>Chanting robot</dt>
+  <dd>
+    A small formant synthesizer in TypeScript, after Dennis Klatt’s of 1980. It gets its pronunciation from the CMU
+    dictionary and its vowels from filters.
+  </dd>
 </dl>
 <h2>Software</h2>
 <dl>
   <dt>Built with</dt>
-  <dd>TypeScript {{typescript}} and Node.js {{node}}, with no framework and no bundler</dd>
+  <dd>TypeScript {{typescript}} and Node.js {{node}}, plus Sass for the styles, with no framework and no bundler</dd>
   <dt>Checked with</dt>
   <dd>Playwright and axe-core, plus tests that hold the Python and JavaScript versions to the same results</dd>
   <dt>Hosting</dt>
@@ -51,5 +56,5 @@
 <h2>Other formats</h2>
 <p>
   <a href="../llms.txt">llms.txt</a>, <a href="../sitemap.xml">sitemap</a>, and a <code>chant.txt</code> next
-  to each ready-made chant. Pages carry JSON-LD, h-app, h-cite and h-card markup.
+  to each text. Pages carry JSON-LD, h-app, h-cite and h-card markup.
 </p>

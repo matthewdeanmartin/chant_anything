@@ -17,7 +17,7 @@ help:
 	@echo "make conformance          Rewrite the results both test suites expect"
 	@echo "make parity               Compare both languages on every dictionary word"
 	@echo "make dictionary           Rebuild the syllable counts from the pinned CMU data"
-	@echo "make share-cards          Redraw the link previews after changing a preset"
+	@echo "make share-cards          Redraw the link previews after changing a text"
 	@echo "make site                 Build the website into _site"
 	@echo "make serve                Build it and serve it on http://localhost:8000"
 	@echo "make build                Build the Python and npm packages"

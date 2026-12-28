@@ -18,8 +18,11 @@ const TYPES: Record<string, string> = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
 };
-const PRESETS = ['dhammapada', 'four-vows', 'heart-sutra-mantra', 'gettysburg', 'mit'];
 const site = new URL('../../_site/', import.meta.url);
+const TEXTS: { slug: string; kind: string }[] = JSON.parse(
+  await readFile(new URL('../site/texts.json', import.meta.url), 'utf8'),
+);
+const PAGES = ['texts/', 'help/', 'about/', 'ai/', 'colophon/'];
 const file = (path: string): Promise<string> => readFile(new URL(path, site), 'utf8');
 
 // Serves the site where GitHub Pages does, so paths are tested as published.
@@ -91,12 +94,11 @@ const state = (changes: Partial<State>): State => ({
   ...changes,
 });
 
-for (const slug of PRESETS) {
+for (const slug of ['dhammapada', 'three-refuges', 'mit']) {
   test(`/${slug}/ works from its address, with and without scripts`, async () => {
     await visit(`${slug}/`, async (page) => {
       const canonical = await page.getAttribute('link[rel=canonical]', 'href');
       assert.equal(canonical, `https://matthewdeanmartin.github.io/chant_anything/${slug}/`);
-      assert.equal(await page.locator('nav [aria-current=page]').count(), 1);
       const data = await page.textContent('script[type="application/ld+json"]');
       assert.equal(JSON.parse(data ?? '')['@graph'].length, 2);
       await page.click('#share');
@@ -119,7 +121,7 @@ test('the MIT page is the whole license, as in this repository', async () => {
 });
 
 test('every internal link and share card exists', async () => {
-  for (const page of ['', ...PRESETS.map((slug) => `${slug}/`), 'ai/', 'colophon/', '404.html']) {
+  for (const page of ['', ...TEXTS.map(({ slug }) => `${slug}/`), ...PAGES, '404.html']) {
     const html = await file(page.endsWith('.html') ? page : `${page}index.html`);
     assert.doesNotMatch(html, /\{\{/);
     const published = `https://matthewdeanmartin.github.io${BASE}`;
@@ -138,11 +140,15 @@ test('data links carry their own text and leave a saved draft alone', async () =
   await visit('', async (page) => {
     await page.fill('#text', 'My own draft.');
     await page.goto(`${home}#${packed}`);
-    await page.waitForFunction(() => document.querySelector('.intro h2'));
+    await page.waitForFunction(
+      () => document.querySelector('.intro h2')?.textContent === 'A shared chant',
+    );
     assert.match(await words(page), /^Sit down\./);
     await page.locator('#bpm').press('ArrowRight');
     await page.reload();
-    await page.waitForFunction(() => document.querySelector('.intro h2'));
+    await page.waitForFunction(
+      () => document.querySelector('.intro h2')?.textContent === 'A shared chant',
+    );
     assert.match(await words(page), /^Sit down\./, 'a reload keeps the shared text');
     await page.goto(`${home}mit/`);
     await page.goto(home);
@@ -151,7 +157,7 @@ test('data links carry their own text and leave a saved draft alone', async () =
   });
 });
 
-test('editing a preset makes it yours', async () => {
+test('editing a ready-made text makes it yours', async () => {
   await visit('mit/', async (page) => {
     await page.fill('#text', 'Permission granted.');
     await page.waitForURL(home, { timeout: 3000 });
@@ -161,7 +167,7 @@ test('editing a preset makes it yours', async () => {
         .locator('nav a')
         .first()
         .evaluate((link: HTMLAnchorElement) => link.href),
-      `${home}dhammapada/`,
+      `${home}texts/`,
     );
     await page.reload();
     await page.waitForSelector('#sheet .marks');
@@ -181,7 +187,7 @@ test('hostile links are inert and quick', async () => {
       assert.equal(await page.locator('#sheet img, #sheet script').count(), 0);
       if (text === markup) {
         await page.locator('.word', { hasText: 'proto' }).click();
-        assert.match(await page.inputValue('#spelling'), /^[\w·]+$/);
+        assert.match(await page.inputValue('#spelling'), /^[\w ]+$/);
       }
     }).catch((error: unknown) => {
       // Text with nothing to chant draws no lines, and that is fine.
@@ -196,11 +202,83 @@ test('pronunciations can be changed from the keyboard', async () => {
     await page.fill('#text', 'Every thing.');
     await page.focus('#add');
     await page.keyboard.press('Enter');
-    await page.keyboard.type('ev er y');
+    await page.keyboard.type('every');
+    assert.deepEqual(await page.locator('#boxes span').allTextContents(), ['ev', 'ery']);
+    await page.focus('#more');
+    await page.keyboard.press('Enter');
+    assert.deepEqual(await page.locator('#boxes span').allTextContents(), ['e', 've', 'ry']);
+    await page.click('#word summary');
+    await page.fill('#spelling', 'ev er x');
+    assert.ok(await page.locator('#save').isDisabled(), 'other letters do not fit the word');
+    await page.fill('#spelling', 'ev er y');
     await page.keyboard.press('Enter');
     await page.waitForSelector('#overrides button');
     assert.match((await page.textContent('#sheet .marks')) ?? '', /^Ev·er·y/);
     assert.equal(await page.evaluate(() => document.activeElement?.id), 'add');
+    await page.locator('.word').first().click();
+    await page.click('#reset');
+    await page.waitForFunction(() =>
+      document.querySelector('#sheet .marks')?.textContent?.startsWith('Ev·ery'),
+    );
+  });
+});
+
+test('presets set everything, and changing something says so', async () => {
+  await visit('dhammapada/', async (page) => {
+    assert.equal(await page.inputValue('#preset'), 'first');
+    await page.selectOption('#preset', 'practice');
+    assert.equal(await page.inputValue('#view'), 'grid');
+    assert.equal(await page.inputValue('#bpm'), '56');
+    assert.equal(await page.locator('#sheet.grid').count(), 1);
+    await page.selectOption('#dots', 'none');
+    assert.equal(await page.inputValue('#preset'), 'custom');
+    await page.selectOption('#dots', 'all');
+    assert.equal(await page.inputValue('#preset'), 'practice');
+  });
+});
+
+test('every setting explains itself', async () => {
+  await visit('', async (page) => {
+    for (const id of ['preset', 'beats', 'pace', 'newlines', 'dots', 'view', 'bpm', 'tone']) {
+      await page.click(`[popovertarget=about-${id}]`);
+      const about = page.locator(`#about-${id}`);
+      assert.ok(await about.isVisible());
+      assert.ok(((await about.textContent()) ?? '').length > 150, id);
+      await page.keyboard.press('Escape');
+      assert.ok(!(await about.isVisible()));
+    }
+  });
+});
+
+test('texts can be filtered, and the filter is in the address', async () => {
+  const software = TEXTS.filter(({ kind }) => kind === 'software').length;
+  await visit('texts/', async (page) => {
+    const shown = page.locator('#texts tbody tr:visible');
+    assert.equal(await shown.count(), TEXTS.length);
+    await page.selectOption('#kind', 'software');
+    assert.equal(await shown.count(), software);
+    await page.reload();
+    assert.equal(await shown.count(), software);
+    await page.selectOption('#kind', '');
+    await page.fill('#find', 'muller');
+    assert.match((await shown.first().textContent()) ?? '', /Dhammapada/);
+    await page.fill('#find', 'nothing like this');
+    assert.ok(await page.locator('#none').isVisible());
+  });
+  await visit(
+    'texts/',
+    async (page) =>
+      assert.equal(await page.locator('#texts tbody tr:visible').count(), TEXTS.length),
+    { javaScriptEnabled: false },
+  );
+});
+
+test('the footer and help are in sight however long the sheet is', async () => {
+  await visit('mit/', async (page) => {
+    for (const link of ['.site-footer a[href$="colophon/"]', '.site-header a[href$="help/"]']) {
+      const box = await page.locator(link).boundingBox();
+      assert.ok(box && box.y + box.height <= 720, link);
+    }
   });
 });
 
@@ -252,7 +330,19 @@ const fakeVoices = async (page: Page): Promise<void> => {
   });
 };
 
-test('the robot voice stays on the device and knows the mantra', async () => {
+test('the chanting robot sings along with the drum', async () => {
+  await visit('four-vows/', async (page) => {
+    await page.click('#sing');
+    await page.waitForSelector('.now', { timeout: 15_000 });
+    assert.equal(await page.textContent('.now'), 'Be');
+    await page.waitForFunction(() => document.querySelector('.now')?.textContent === 'less');
+    await page.click('#stop');
+    assert.equal(await page.locator('.chanting').count(), 0);
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'sing');
+  });
+});
+
+test('the reading robot stays on the device and knows the mantra', async () => {
   await visit(
     'heart-sutra-mantra/',
     async (page) => {
@@ -283,7 +373,7 @@ test('no accessibility problems that axe can find', async () => {
     assert.deepEqual(found, []);
   };
   for (const colorScheme of ['light', 'dark'] as const) {
-    for (const path of ['', 'mit/', 'heart-sutra-mantra/', 'ai/', 'colophon/', 'missing/']) {
+    for (const path of ['', 'mit/', 'three-refuges/', ...PAGES, 'missing/']) {
       await visit(
         path,
         (page) => audit(page, `${colorScheme} /${path}`),
@@ -297,6 +387,9 @@ test('no accessibility problems that axe can find', async () => {
         await page.click('#add');
         await audit(page, `${colorScheme} dialog`);
         await page.keyboard.press('Escape');
+        await page.click('[popovertarget=about-tone]');
+        await audit(page, `${colorScheme} popup`);
+        await page.keyboard.press('Escape');
         await page.selectOption('#view', 'grid');
         await page.click('#play');
         await page.waitForSelector('.now');
@@ -308,7 +401,7 @@ test('no accessibility problems that axe can find', async () => {
 });
 
 test('nothing scrolls sideways at 320 pixels', async () => {
-  for (const path of ['', 'mit/', 'colophon/']) {
+  for (const path of ['', 'mit/', 'texts/', 'help/', 'colophon/']) {
     await visit(
       path,
       async (page) => {

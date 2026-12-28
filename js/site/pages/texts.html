@@ -1,0 +1,39 @@
+<h1>Texts</h1>
+<p>Ready to chant, and free to use. You can also <a href="{{root}}">paste your own</a>.</p>
+<form id="filter" class="bar" role="search" hidden>
+  <label for="find">Find</label>
+  <input class="usa-input" id="find" type="search" autocomplete="off" placeholder="Title, author or word" />
+  <span class="knob">
+  <label for="kind">Kind</label>
+  <select class="usa-select" id="kind">
+    <option value="">All</option>
+    {{kinds}}
+  </select>
+  </span>
+  <span class="knob">
+  <label for="length">Length</label>
+  <select class="usa-select" id="length">
+    <option value="">Any</option>
+    <option value="1">Up to 1 minute</option>
+    <option value="3">Up to 3 minutes</option>
+  </select>
+  </span>
+  <p id="found" role="status"></p>
+</form>
+<table class="usa-table usa-table--borderless usa-table--compact" id="texts">
+  <thead>
+    <tr>
+      <th scope="col">Text</th>
+      <th scope="col">Kind</th>
+      <th scope="col">Minutes</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{rows}}
+  </tbody>
+</table>
+<p id="none" hidden>No text matches. <a href="{{root}}">Paste your own</a> instead?</p>
+<p>
+  Know one that should be here? It needs to be free for anyone to use.
+  <a href="https://github.com/matthewdeanmartin/chant_anything/issues">Suggest it on GitHub</a>.
+</p>

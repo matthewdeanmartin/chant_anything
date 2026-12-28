@@ -21,6 +21,15 @@ const escape = (text) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
+// The kinds of text, in the order the list shows them.
+const KINDS = {
+  buddhist: 'Buddhist',
+  wisdom: 'Other wisdom',
+  poems: 'Poems',
+  speeches: 'Speeches',
+  software: 'Software',
+};
+
 /** Fill {{name}} slots. A slot without a value is a mistake, so say so. */
 function fill(template, values) {
   return template.replace(/\{\{(\w+)\}\}/g, (_, name) => {
@@ -61,7 +70,7 @@ function homeData() {
   };
 }
 
-function presetData({ slug, title, heading, description, source, lang }) {
+function textData({ slug, title, heading, description, source, lang }) {
   const url = `${SITE}${slug}/`;
   const work = {
     '@type': 'CreativeWork',
@@ -140,15 +149,41 @@ function sourceNote({ source }) {
   return `<p id="source" class="note"><span class="h-cite">${linked}${by}${when}</span>. ${escape(source.note)}</p>`;
 }
 
-/** Build all pages into `target`, whose compiled library lays out the presets. */
+/** Build all pages into `target`, whose compiled library lays out the texts. */
 export async function buildPages(target) {
   const { chant, toText, HOLD, BREATH } = await import(new URL('src/index.js', target).href);
-  const samples = await readJson('samples.json');
+  const { PRESETS } = await import(new URL('site/presets.js', target).href);
+  const texts = await readJson('texts.json');
+  const settings = await readJson('settings.json');
   const credits = await readJson('credits.json');
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-  const [head, app, footer] = await Promise.all(
-    ['head.html', 'index.html', 'footer.html'].map(read),
+  const [head, header, app, footer] = await Promise.all(
+    ['head.html', 'header.html', 'index.html', 'footer.html'].map(read),
   );
+  const top = (root, brand, here = '', main = 'content', skip = 'Skip to main content') =>
+    fill(header, {
+      root,
+      brand,
+      main,
+      skip,
+      ...Object.fromEntries(
+        ['texts', 'help', 'about'].map((page) => [
+          `${page}_here`,
+          page === here ? ' aria-current="page"' : '',
+        ]),
+      ),
+    });
+  /** An (i) button and the paragraph it opens, for each setting. */
+  const infos = Object.fromEntries(
+    Object.entries(settings).map(([id, { name, help }]) => [
+      `info_${id}`,
+      `<button type="button" class="info" popovertarget="about-${id}" aria-label="About: ${escape(name)}"></button>` +
+        `<div id="about-${id}" class="about-setting" popover><h2>${escape(name)}</h2><p>${escape(help)}</p></div>`,
+    ]),
+  );
+  const presetOptions = Object.entries(PRESETS)
+    .map(([id, { name }]) => `<option value="${id}">${escape(name)}</option>`)
+    .join('');
   const save = async (path, content) => {
     const file = new URL(path, target);
     await mkdir(new URL('.', file), { recursive: true });
@@ -176,13 +211,15 @@ export async function buildPages(target) {
         return `<div class="stanza">${number}${rows.join('')}</div>`;
       })
       .join('');
-  const presetLinks = (root, current) =>
-    samples
-      .map(({ slug, name }) => {
-        const here = slug === current ? ' aria-current="page"' : '';
-        return `<li><a href="${root}${slug}/"${here}>${escape(name)}</a></li>`;
-      })
-      .join('\n          ');
+  const toolPage = (root, slots) =>
+    fill(app, {
+      ...infos,
+      root,
+      presets: presetOptions,
+      header: top(root, slots.brand, '', 'pane', 'Skip to the chant sheet'),
+      footer: fill(footer, { root }),
+      ...slots,
+    });
 
   await save(
     'index.html',
@@ -199,22 +236,19 @@ export async function buildPages(target) {
         data: homeData(),
       })}\n    ${appScripts('./')}`,
     }) +
-      fill(app, {
-        class: 'h-app',
-        preset: '',
+      toolPage('./', {
+        class: 'home h-app',
+        slug: '',
         brand: `<h1 class="brand"><a class="u-url p-name" href="./">${NAME}</a></h1>`,
-        presets: presetLinks('./'),
         intro: `<p class="p-summary">${TAGLINE}</p>`,
         lang: '',
-        sheet: staticSheet(samples[0].text),
+        sheet: staticSheet(texts[0].text),
         source: '',
-        about: await read('pages/about.html'),
-        footer: fill(footer, { root: './' }),
       }),
   );
 
-  for (const sample of samples) {
-    const { slug, title, heading, description, lang, text } = sample;
+  for (const entry of texts) {
+    const { slug, title, heading, description, lang, text } = entry;
     const root = '../';
     await save(
       `${slug}/index.html`,
@@ -228,22 +262,19 @@ export async function buildPages(target) {
           description,
           root,
           card: slug,
-          cardAlt: `The first lines of ${source(sample)}, marked with holds and breaths for chanting`,
-          data: presetData(sample),
+          cardAlt: `The first lines of ${source(entry)}, marked with holds and breaths for chanting`,
+          data: textData(entry),
           text: true,
         })}\n    ${appScripts(root)}`,
       }) +
-        fill(app, {
-          class: 'preset',
-          preset: slug,
+        toolPage(root, {
+          class: '',
+          slug,
           brand: `<p class="brand"><a href="${root}">${NAME}</a></p>`,
-          presets: presetLinks(root, slug),
           intro: `<h1>${escape(heading)}</h1>\n        <p>${escape(description)}</p>`,
           lang: lang ? ` lang="${lang}"` : '',
           sheet: staticSheet(text),
-          source: sourceNote(sample),
-          about: '',
-          footer: fill(footer, { root }),
+          source: sourceNote(entry),
         }),
     );
     await save(`${slug}/chant.txt`, toText(chant(text), { title: heading, dots: 'all' }));
@@ -257,6 +288,7 @@ export async function buildPages(target) {
     root = '../',
     values = {},
     index = true,
+    scripts = '',
   }) =>
     save(
       file,
@@ -265,12 +297,11 @@ export async function buildPages(target) {
         title: escape(`${title} · ${NAME}`),
         description: escape(description),
         discovery: index
-          ? discovery({ path, title, description, root, cardAlt: `${NAME}. ${TAGLINE}` })
+          ? discovery({ path, title, description, root, cardAlt: `${NAME}. ${TAGLINE}` }) + scripts
           : '<meta name="robots" content="noindex" />',
       }) +
         `  <body>
-    <a class="skip" href="#content">Skip to main content</a>
-    <header><p class="brand"><a href="${root}">${NAME}</a></p></header>
+    ${top(root, `<p class="brand"><a href="${root}">${NAME}</a></p>`, path?.replace('/', ''))}
     <main id="content" class="prose" tabindex="-1">
 ${fill(await read(`pages/${file.split('/')[0].replace('.html', '')}.html`), { root, ...values })}
     </main>
@@ -279,6 +310,58 @@ ${fill(await read(`pages/${file.split('/')[0].replace('.html', '')}.html`), { ro
 </html>
 `,
     );
+  const beats = (text) =>
+    chant(text)
+      .stanzas.flatMap(({ lines }) => lines)
+      .reduce(
+        (n, line) => n + line.words.reduce((m, w) => m + w.beats, line.hold + line.breath),
+        0,
+      );
+  await plain({
+    path: 'texts/',
+    file: 'texts/index.html',
+    title: 'Texts to chant',
+    description: `${texts.length} texts ready to chant: sutras, poems, speeches and software licenses, all free to use.`,
+    scripts: '\n    <script type="module" src="../site/texts.js"></script>',
+    values: {
+      kinds: Object.entries(KINDS)
+        .map(([id, name]) => `<option value="${id}">${escape(name)}</option>`)
+        .join(''),
+      rows: Object.entries(KINDS)
+        .flatMap(([id, kind]) =>
+          texts
+            .filter((entry) => entry.kind === id)
+            .map(({ slug, name, heading, description, source, text }) => {
+              // At the usual 90 beats a minute.
+              const minutes = Math.max(0.5, Math.round((beats(text) / 90) * 2) / 2);
+              const words = escape([heading, source.name, source.author].filter(Boolean).join(' '));
+              return `<tr data-kind="${id}" data-minutes="${minutes}" data-words="${words}"><td><a href="../${slug}/">${escape(name)}</a><br />${escape(description)}</td><td>${escape(kind)}</td><td>${minutes === 0.5 ? '½' : String(minutes).replace('.5', '½')}</td></tr>`;
+            }),
+        )
+        .join('\n    '),
+    },
+  });
+  await plain({
+    path: 'help/',
+    file: 'help/index.html',
+    title: 'Help',
+    description:
+      'How to read a chant sheet, lead a group, fix a word, and what every setting does.',
+    values: {
+      settings: Object.values(settings)
+        .map(({ name, help }) => `<dt>${escape(name)}</dt><dd>${escape(help)}</dd>`)
+        .join('\n  '),
+      presets: Object.values(PRESETS)
+        .map(({ name, about }) => `<dt>${escape(name)}</dt><dd>${escape(about)}</dd>`)
+        .join('\n  '),
+    },
+  });
+  await plain({
+    path: 'about/',
+    file: 'about/index.html',
+    title: 'About',
+    description: `What ${NAME} is for, who made it and where the source code is.`,
+  });
   const { humans, sessions } = credits;
   await plain({
     path: 'ai/',
@@ -305,9 +388,10 @@ ${fill(await read(`pages/${file.split('/')[0].replace('.html', '')}.html`), { ro
     path: 'colophon/',
     file: 'colophon/index.html',
     title: 'Colophon',
-    description: `How ${NAME} is made: sources, type, sound, software and privacy.`,
+    description: `How ${NAME} is made: sources, design, sound and software.`,
     values: {
       typescript: pkg.devDependencies.typescript,
+      uswds: pkg.devDependencies['@uswds/uswds'],
       node: (await readFile(new URL('../../.nvmrc', import.meta.url), 'utf8')).trim(),
     },
   });
@@ -318,10 +402,14 @@ ${fill(await read(`pages/${file.split('/')[0].replace('.html', '')}.html`), { ro
     description: 'That page does not exist.',
     root: BASE,
     index: false,
-    values: { presets: presetLinks(BASE) },
   });
 
-  const paths = ['', ...samples.map(({ slug }) => `${slug}/`), 'ai/', 'colophon/'];
+  const paths = [
+    '',
+    'texts/',
+    ...texts.map(({ slug }) => `${slug}/`),
+    ...['help/', 'about/', 'ai/', 'colophon/'],
+  ];
   await save(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>
@@ -350,11 +438,11 @@ ${SITE}colophon/
 > ${HOME_DESCRIPTION}
 
 Each line of a sheet has eight beats unless you choose otherwise. "${HOLD}" holds the last syllable for a beat and
-"${BREATH}" is a beat to breathe. Nothing a visitor types leaves their browser.
+"${BREATH}" is a beat to breathe.
 
-## Ready-made chants
+## Texts
 
-${samples.map(({ slug, heading, description }) => `- [${heading}](${SITE}${slug}/): ${description} [Plain text](${SITE}${slug}/chant.txt)`).join('\n')}
+${texts.map(({ slug, heading, description }) => `- [${heading}](${SITE}${slug}/): ${description} [Plain text](${SITE}${slug}/chant.txt)`).join('\n')}
 
 ## Libraries
 
@@ -366,6 +454,7 @@ Python and JavaScript give the same results. The Python one also makes PDF sheet
 
 ## About
 
+- [Help](${SITE}help/)
 - [AI credits](${SITE}ai/)
 - [Colophon](${SITE}colophon/)
 `,

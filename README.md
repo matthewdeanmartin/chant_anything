@@ -2,9 +2,9 @@
 
 Make any text chantable, by anyone, at first sight.
 
-**[Use it in your browser](https://matthewdeanmartin.github.io/chant_anything/)**. Nothing to install, and your text stays on your device.
+**[Use it in your browser](https://matthewdeanmartin.github.io/chant_anything/)**. Nothing to install.
 
-Or go straight to a chant: the [Heart Sutra mantra](https://matthewdeanmartin.github.io/chant_anything/heart-sutra-mantra/),
+Or go straight to one of its [texts](https://matthewdeanmartin.github.io/chant_anything/texts/): the [Heart Sutra mantra](https://matthewdeanmartin.github.io/chant_anything/heart-sutra-mantra/),
 the [Dhammapada](https://matthewdeanmartin.github.io/chant_anything/dhammapada/), or the
 [MIT License](https://matthewdeanmartin.github.io/chant_anything/mit/).
 
@@ -71,6 +71,12 @@ and avoids ending on words like "the". It never splits a word to make the count 
 **Limits.** It is for English, with Sanskrit and Pali words mixed in. The dots are there to help you read, and
 may not match a dictionary's hyphenation. Numbers are read digit by digit, so write them out as words.
 
+## The robots
+
+The site has two. The reading robot is your device's own speech, a line at a time. The chanting robot is an
+experiment: a small formant synthesizer (`js/site/robot/`) that sings each syllable on one note, on the beat. It is
+not in the published libraries.
+
 ## Development
 
 You need [uv](https://docs.astral.sh/uv/), Node 26 and make. `make help` lists the targets; `make check` runs what CI runs.
@@ -79,14 +85,14 @@ The Python and TypeScript versions are line-by-line ports. After changing how ei
 change the other, then run `make conformance` to update the shared expected results and `make parity` to compare
 them on the whole dictionary.
 
-The website needs no server. Its ready-made chants are in `js/site/samples.json`: each entry becomes a page, a
-menu link and a sitemap line. Run `make share-cards` after changing one. People and models who work on the project
+The website needs no server. Its texts are in `js/site/texts.json`: each entry becomes a page, a row in
+the list and a sitemap line. Setting presets are in `presets.ts` and the (i) explanations in `settings.json`. Run `make share-cards` after changing one. People and models who work on the project
 go in `js/site/credits.json`, one entry a session, which feeds `/ai/` and `humans.txt`. The browser tests need Chrome.
 
 ## Licenses
 
 The code is MIT. Syllable counts come from the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict)
 (BSD-2-Clause), and PDFs use [Gentium Book Plus](https://software.sil.org/gentium/) (SIL Open Font License).
-The Dhammapada on the site is F. Max Müller's translation, which is in the public domain.
+The site is styled with the [U.S. Web Design System](https://designsystem.digital.gov/). Each of its texts names its source.
 
 Most modern translations are under copyright. Ask before you publish a sheet made from one.

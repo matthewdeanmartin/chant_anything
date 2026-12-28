@@ -12,7 +12,13 @@
       "date": "2026-12-28",
       "model": "Claude Opus 5.6",
       "tool": "Claude Code",
-      "line": "Wrote the Python and JavaScript libraries, the website, the tests and the release workflows, chose the preset chants and worded the English of the four vows."
+      "line": "Wrote the Python and JavaScript libraries, the website, the tests and the release workflows, chose the first five texts and worded the English of the four vows."
+    },
+    {
+      "date": "2026-12-28",
+      "model": "Claude Opus 5.6",
+      "tool": "Claude Code",
+      "line": "Built the chanting robot, found 21 more public-domain and freely licensed texts, and redesigned the site with the U.S. Web Design System."
     }
   ]
 }

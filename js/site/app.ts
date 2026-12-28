@@ -13,16 +13,22 @@ import {
   type Word,
   wordText,
 } from '../src/index.ts';
+import { TEXTS } from './generated/texts.ts';
 import { Player } from './player.ts';
-import { SAMPLES } from './generated/samples.ts';
+import { PRESETS, type Settings } from './presets.ts';
+import { lineSounds, parseSounds, type Sounds } from './robot/sounds.ts';
+import { PREROLL, singLine } from './robot/synth.ts';
 import { decodeState, encodeState, parseState, type State } from './share.ts';
 import { localVoices, Reader, spokenLine } from './voice.ts';
 
 const STORE = 'chant-anything';
 const HOME = new URL(document.documentElement.dataset['root'] ?? './', location.href);
-const PRESET = SAMPLES.find(({ slug }) => slug === document.body.dataset['preset']);
+/** The ready-made text this page is for, if any. */
+const READY = TEXTS.find(({ slug }) => slug === document.body.dataset['text']);
+/** The home page already has a main heading: the name of the site. */
+const HEADING = document.querySelector('h1.brand') ? 'h2' : 'h1';
 const DEFAULTS: State = {
-  text: SAMPLES[0]?.text ?? '',
+  text: TEXTS[0]?.text ?? '',
   beats: 8,
   pace: 'even',
   newlines: 'auto',
@@ -48,10 +54,10 @@ let say: Record<string, string> = {};
 let sheet: Sheet = chant('');
 /** The element that lights up on each beat. */
 let beatElements: HTMLElement[] = [];
-/** Whichever is running: the drum or the robot voice. */
+/** Whichever is running: the drum, with or without the chanting robot, or the reading robot. */
 let player: Player | Reader | null = null;
 let voices: SpeechSynthesisVoice[] = [];
-/** False while the page shows a preset or somebody's link, which must not replace a saved draft. */
+/** False while the page shows a ready-made text or somebody's link, which must not replace a saved draft. */
 let mine = true;
 let wakeLock: WakeLockSentinel | null = null;
 
@@ -65,7 +71,8 @@ function make(tag: string, className = '', content = ''): HTMLElement {
 function drawWord(word: Word, grid: boolean, dots: Dots): HTMLElement {
   const element = make('span', word.source === 'guess' ? 'word guess' : 'word');
   element.dataset['word'] = wordText(word);
-  element.title = 'Change how this is said';
+  element.dataset['pieces'] = word.syllables.join(DOT);
+  element.title = 'Change the beats in this word';
   const dotted = !grid && showsDots(word, dots);
   const last = word.syllables.length - 1;
   if (!grid) element.append(word.lead);
@@ -121,6 +128,9 @@ function chips(id: string, words: readonly string[]): void {
   );
 }
 
+const dotsWanted = (): Dots =>
+  (['all', 'none'] as const).find((v) => v === select('dots').value) ?? 'hard';
+
 function state(): State {
   return {
     text: text.value,
@@ -129,6 +139,19 @@ function state(): State {
     newlines: (['keep', 'reflow'] as const).find((v) => v === select('newlines').value) ?? 'auto',
     say,
   };
+}
+
+const CONTROLS = ['beats', 'pace', 'newlines', 'dots', 'view', 'bpm', 'tone'] as const;
+const control = (id: keyof Settings): HTMLInputElement | HTMLSelectElement =>
+  id === 'beats' || id === 'bpm' ? input(id) : select(id);
+
+/** Show which preset the settings match, if any. */
+function namePreset(): void {
+  const match = Object.entries(PRESETS).find(([, { settings }]) =>
+    CONTROLS.every((id) => control(id).value === String(settings[id])),
+  );
+  select('preset').value = match?.[0] ?? 'custom';
+  box('preset-about').textContent = match?.[1].about ?? 'Changed from a preset.';
 }
 
 /** Fold the grid in half until a long syllable such as "thoughts," fits its column. */
@@ -147,10 +170,11 @@ function describeTempo(): void {
 
 function draw(): void {
   const { beats, pace, newlines } = state();
-  const dots = (['all', 'none'] as const).find((v) => v === select('dots').value) ?? 'hard';
+  const dots = dotsWanted();
   const grid = select('view').value === 'grid';
   box('beats-value').textContent = String(beats);
   describeTempo();
+  namePreset();
   input('beats').setAttribute('aria-valuetext', `${beats} beats`);
   sheet = chant(text.value, { beats, pace, newlines, overrides: say });
   beatElements = [];
@@ -166,7 +190,7 @@ function draw(): void {
   );
   const empty = sheet.stanzas.length === 0;
   box('empty').hidden = !empty;
-  for (const id of ['play', 'read', 'print', 'copy', 'share']) button(id).disabled = empty;
+  for (const id of ['play', 'read', 'sing', 'print', 'copy', 'share']) button(id).disabled = empty;
   box('check').hidden = sheet.guesses.length === 0;
   chips('guesses', sheet.guesses);
   box('yours').hidden = Object.keys(say).length === 0;
@@ -214,14 +238,13 @@ function restoreLook(): void {
   }
 }
 
-/** The text has been edited, so it is no longer the preset or link in the address bar. */
+/** The text has been edited, so it is no longer the ready-made one or the link in the address bar. */
 function claim(): void {
   if (mine) return;
   mine = true;
   history.replaceState(null, '', HOME);
   document.title = 'Chant Anything';
-  document.querySelector('.intro')?.replaceChildren(make('h1', '', 'Your own text'));
-  document.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  document.querySelector('.intro')?.replaceChildren(make(HEADING, '', 'Your own text'));
   document.getElementById('source')?.remove();
   sheetBox.removeAttribute('lang');
 }
@@ -236,51 +259,88 @@ function stored(): State | null {
 
 // --- Pronunciations
 
-/** Accept dots, spaces, hyphens or bullets between syllables. */
-const readSpelling = (): string =>
-  input('spelling')
-    .value.trim()
-    .split(/[\s·•.\-]+/)
-    .filter(Boolean)
-    .join(DOT);
+/** What the dialog is about to save: a dotted spelling, or null if it does not fit the word. */
+let fixing: { key: string; pieces: string[] | null } | null = null;
 
-function describeSpelling(): void {
-  const spelling = readSpelling();
-  const beats = spelling ? spelling.split(DOT).length : 0;
-  box('count').textContent = beats === 1 ? '1 beat' : `${beats} beats`;
-  button('save').disabled = beats === 0;
+/** The pieces a word falls into with this many beats, or null if it cannot. */
+function pieces(word: string, beats: number): string[] | null {
+  const found = syllabify(word, new Map([[normalize(word), beats]])).pieces;
+  return beats > 0 && found.length === beats ? found : null;
 }
 
-function ask(word: string): void {
+function drawFix(word: string, next: string[] | null, typing = false): void {
+  const key = normalize(word);
+  fixing = key ? { key, pieces: next } : null;
+  box('fix').hidden = !key;
+  button('save').disabled = !key || !next;
+  if (!next) {
+    box('count').textContent = 'Use the letters of the word, and only add spaces.';
+    return;
+  }
+  box('boxes').replaceChildren(...next.map((piece) => make('span', '', piece)));
+  box('count').textContent = next.length === 1 ? '1 beat' : `${next.length} beats`;
+  if (!typing) input('spelling').value = next.join(' ');
+  button('fewer').disabled = !pieces(word, next.length - 1);
+  button('more').disabled = !pieces(word, next.length + 1);
+}
+
+/** Open the dialog for a word on the sheet, or without one to ask which. */
+function ask(word = '', shown?: string): void {
   if (player) return;
   const key = normalize(word);
   const custom = Object.hasOwn(say, key) ? say[key] : undefined;
-  const said = word ? syllabify(word).pieces.join(DOT) : '';
-  input('spelling').value = custom ?? said;
+  box('word-title').textContent = word ? `Fix “${word}”` : 'Fix a word';
+  box('which-row').hidden = word !== '';
+  input('which').value = word;
   button('reset').hidden = custom === undefined;
-  dialog.dataset['word'] = word;
+  dialog.querySelector('details')?.removeAttribute('open');
   dialog.returnValue = '';
-  describeSpelling();
+  drawFix(word, (custom ?? shown)?.split(DOT) ?? syllabify(word).pieces);
   dialog.showModal();
 }
 
-input('spelling').addEventListener('input', describeSpelling);
+/** Only the first word counts if several were typed. */
+const which = (): string => input('which').value.trim().split(/\s+/)[0] ?? '';
+input('which').addEventListener('input', () => drawFix(which(), syllabify(which()).pieces));
+for (const [id, change] of [
+  ['fewer', -1],
+  ['more', 1],
+] as const) {
+  button(id).addEventListener('click', () => {
+    const now = fixing?.pieces?.length ?? syllabify(which()).pieces.length;
+    const next = pieces(which(), now + change);
+    if (next) drawFix(which(), next);
+    // A disabled button drops the keyboard focus, so hand it to the other one.
+    if (button(id).disabled) button(id === 'more' ? 'fewer' : 'more').focus();
+  });
+}
+input('spelling').addEventListener('input', () => {
+  const typed = input('spelling')
+    .value.trim()
+    .split(/[\s·•.\-]+/)
+    .filter(Boolean);
+  const fits =
+    normalize(typed.join('')) === normalize(which()) && typed.every((piece) => normalize(piece));
+  drawFix(which(), fits ? typed : null, true);
+});
 dialog.addEventListener('close', () => {
-  const spelling = readSpelling();
+  if (!fixing) return;
+  const { key, pieces: chosen } = fixing;
   if (dialog.returnValue === 'reset') {
-    const key = normalize(dialog.dataset['word'] ?? '');
     say = Object.fromEntries(Object.entries(say).filter(([name]) => name !== key));
-  } else if (dialog.returnValue === 'save' && spelling) {
-    say = { ...say, [normalize(spelling.replaceAll(DOT, ''))]: spelling };
+  } else if (dialog.returnValue === 'save' && chosen) {
+    say = { ...say, [key]: chosen.join(DOT).toLowerCase() };
   } else return;
   draw();
   save();
 });
-button('add').addEventListener('click', () => ask(''));
+button('add').addEventListener('click', () => ask());
 sheetBox.addEventListener('click', (event) => {
   const word = event.target instanceof Element && event.target.closest<HTMLElement>('.word');
+  if (!word) return;
   // A hyphenated word is several words to the dictionary; offer the first.
-  if (word) ask(word.dataset['word']?.split(/[^\p{L}\p{M}\p{N}'’]/u)[0] ?? '');
+  const parts = word.dataset['word']?.split(/[^\p{L}\p{M}\p{N}'’]/u).filter(Boolean) ?? [];
+  if (parts[0]) ask(parts[0], parts.length === 1 ? word.dataset['pieces'] : undefined);
 });
 
 // --- Chanting
@@ -304,31 +364,35 @@ function light(beat: number): void {
   } else box('count-in').textContent = String(-beat);
 }
 
+type Mode = 'play' | 'read' | 'sing';
+
 function finish(): void {
   player = null;
   void wakeLock?.release();
   wakeLock = null;
-  document.body.classList.remove('chanting', 'reading');
+  const mode = document.body.dataset['mode'];
+  document.body.classList.remove('chanting');
+  delete document.body.dataset['mode'];
+  button('stop').hidden = true;
   box('count-in').textContent = '';
   sheetBox.querySelector('.now')?.classList.remove('now');
   sheetBox.querySelector('.current')?.classList.remove('current');
-  button('play').textContent = 'Chant';
-  button('read').textContent = 'Robot voice';
   status.textContent = '';
+  if (mode) button(mode).focus({ preventScroll: true });
 }
 
-/** Stop whatever is running. Returns whether anything was. */
-function halt(): boolean {
-  if (!player) return false;
+/** Stop whatever is running. */
+function halt(): void {
+  if (!player) return;
   player.stop();
   finish();
-  return true;
 }
 
-function begin(id: 'play' | 'read'): void {
+function begin(mode: Mode): void {
   document.body.classList.add('chanting');
-  if (id === 'read') document.body.classList.add('reading');
-  button(id).textContent = 'Stop';
+  document.body.dataset['mode'] = mode;
+  button('stop').hidden = false;
+  button('stop').focus({ preventScroll: true });
   navigator.wakeLock
     ?.request('screen')
     .then((lock) => {
@@ -339,7 +403,6 @@ function begin(id: 'play' | 'read'): void {
 }
 
 function readAloud(): void {
-  if (halt()) return;
   const lines = sheet.stanzas.flatMap((stanza) => stanza.lines);
   const elements = sheetBox.querySelectorAll('.line');
   begin('read');
@@ -367,26 +430,67 @@ function listVoices(): void {
   }
 }
 
-function chantAloud(): void {
-  if (halt()) return;
+/** The chanting robot's pronouncing dictionary, fetched the first time it sings. */
+let sounds: Promise<Sounds> | undefined;
+function loadSounds(): Promise<Sounds> {
+  sounds ??= fetch(new URL('sounds.txt', HOME)).then(async (response) => {
+    if (!response.ok) throw new Error(`sounds.txt: ${response.status}`);
+    return parseSounds(await response.text());
+  });
+  sounds.catch(() => (sounds = undefined));
+  return sounds;
+}
+
+async function chantAloud(mode: 'play' | 'sing'): Promise<void> {
+  if (player) return;
+  // Browsers allow sound only if it is asked for during the click, so do that before any waiting.
+  const audio = new AudioContext();
+  let known: Sounds | undefined;
+  if (mode === 'sing') {
+    button('sing').disabled = true;
+    status.textContent = 'Teaching the robot to pronounce…';
+    known = await loadSounds().catch(() => undefined);
+    button('sing').disabled = false;
+    status.textContent = known ? '' : 'The robot could not load its dictionary. Try again.';
+    if (!known || player) return void audio.close();
+  }
+  const lines = sheet.stanzas.flatMap((stanza) => stanza.lines);
+  const lineStarts: number[] = [];
   let done = 0;
-  const stanzaEnds = sheet.stanzas.map(({ lines }) => {
-    for (const { words, hold, breath } of lines) {
+  const stanzaEnds = sheet.stanzas.map((stanza) => {
+    for (const { words, hold, breath } of stanza.lines) {
+      lineStarts.push(done);
       done += hold + breath + words.reduce((sum, word) => sum + word.beats, 0);
     }
     return done;
   });
-  begin('play');
+  const tone = (): number => Number(select('tone').value);
+  begin(mode);
   player = new Player({
+    audio,
     stanzaEnds,
     bpm: () => input('bpm').valueAsNumber,
-    tone: () => Number(select('tone').value),
+    tone,
     onBeat: light,
     onEnd: finish,
+    ...(known && {
+      singer: {
+        lineStarts,
+        lead: PREROLL,
+        rate: 22_050,
+        sing: (index: number, beat: number, rate: number) => {
+          const line = lines[index];
+          const sung = line ? lineSounds(line, known) : [];
+          return singLine(sung, { beat, pitch: tone() || 110, rate });
+        },
+      },
+    }),
   });
 }
 
-button('play').addEventListener('click', chantAloud);
+button('play').addEventListener('click', () => void chantAloud('play'));
+button('sing').addEventListener('click', () => void chantAloud('sing'));
+button('stop').addEventListener('click', halt);
 button('read').addEventListener('click', readAloud);
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') halt();
@@ -411,17 +515,12 @@ async function copy(content: string, message: string): Promise<void> {
 
 button('print').addEventListener('click', () => window.print());
 button('copy').addEventListener('click', () => {
-  const dots = (['all', 'none'] as const).find((v) => v === select('dots').value) ?? 'hard';
-  void copy(toText(sheet, { dots }), 'Sheet copied.');
+  void copy(toText(sheet, { dots: dotsWanted() }), 'Sheet copied.');
 });
 button('share').addEventListener('click', () => {
   const now = state();
-  if (
-    PRESET &&
-    !mine &&
-    JSON.stringify(now) === JSON.stringify({ ...DEFAULTS, text: PRESET.text })
-  ) {
-    void copy(new URL(`${PRESET.slug}/`, HOME).href, 'Link copied.');
+  if (READY && !mine && JSON.stringify(now) === JSON.stringify({ ...DEFAULTS, text: READY.text })) {
+    void copy(new URL(`${READY.slug}/`, HOME).href, 'Link copied.');
     return;
   }
   void encodeState(now).then((packed) =>
@@ -436,6 +535,15 @@ for (const link of document.links) link.href = link.href;
 const icon = document.querySelector<HTMLLinkElement>('link[rel=icon]');
 if (icon) icon.href = icon.href;
 text.addEventListener('input', claim);
+// On a phone the settings would push the sheet out of sight.
+if (matchMedia('(max-width: 55.99rem)').matches) box('settings').removeAttribute('open');
+select('preset').addEventListener('input', () => {
+  const preset = PRESETS[select('preset').value];
+  if (!preset) return;
+  for (const id of CONTROLS) control(id).value = String(preset.settings[id]);
+  draw();
+  save();
+});
 for (const element of [
   text,
   ...['beats', 'bpm'].map(input),
@@ -449,13 +557,13 @@ for (const element of [
 }
 
 /**
- * Three kinds of address: a preset such as /mit/, a link that carries its own text after "#",
+ * Three kinds of address: a ready-made text such as /mit/, a link that carries its own text after "#",
  * and the plain page, which opens whatever this browser was last working on.
  */
 async function start(): Promise<void> {
   halt();
   const packed = location.hash.slice(1);
-  // "#paper" is the skip link, not a text.
+  // "#pane" is the skip link, not a text.
   const isData = packed !== '' && !document.getElementById(packed);
   const shared = isData ? await decodeState(packed) : null;
   restoreLook();
@@ -465,10 +573,10 @@ async function start(): Promise<void> {
     const note = 'This text came with the link. Edit it to make it yours.';
     document
       .querySelector('.intro')
-      ?.replaceChildren(make('h2', '', 'A shared chant'), make('p', '', note));
+      ?.replaceChildren(make(HEADING, '', 'A shared chant'), make('p', '', note));
   } else {
-    mine = !PRESET;
-    apply(PRESET ? { ...DEFAULTS, text: PRESET.text } : (stored() ?? DEFAULTS));
+    mine = !READY;
+    apply(READY ? { ...DEFAULTS, text: READY.text } : (stored() ?? DEFAULTS));
     if (isData) status.textContent = 'That link is damaged, so here is something else.';
   }
   draw();

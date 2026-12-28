@@ -1,4 +1,6 @@
-"""Rebuild chant_anything/data/syllables.txt from the CMU Pronouncing Dictionary.
+"""Rebuild the word lists made from the CMU Pronouncing Dictionary.
+
+The libraries need only syllable counts. The website's chanting robot also needs sounds.
 
 Run with `make dictionary`. The source commit and its hash are both pinned.
 """
@@ -16,6 +18,15 @@ COMMIT = "74790861f652b15e4ac49015a90074ad62a27690"
 URL = f"https://raw.githubusercontent.com/cmusphinx/cmudict/{COMMIT}/cmudict.dict"
 SHA256 = "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22"
 TARGET = Path(__file__).parent.parent / "chant_anything" / "data" / "syllables.txt"
+SOUNDS = Path(__file__).parent.parent / "js" / "site" / "data" / "sounds.txt"
+# One character for each sound keeps the file small. js/site/robot/sounds.ts reads it.
+CODES = dict(
+    zip(
+        "AA AE AH AO AW AY B CH D DH EH ER EY F G HH IH IY JH K L M N NG OW OY P R S SH T TH UH UW V W Y Z ZH".split(),
+        "ABCDEFbcdeGHIfghJKjklmnNLMprsStTOPvwyzZ",
+        strict=True,
+    )
+)
 HEADER = f"""\
 # Syllable counts derived from the CMU Pronouncing Dictionary, commit
 # {COMMIT}. Copyright (C) 1993-2015 Carnegie Mellon University.
@@ -31,6 +42,7 @@ def main() -> None:
     if digest != SHA256:
         raise SystemExit(f"cmudict hash mismatch: {digest}")
     counts: dict[str, list[int]] = defaultdict(list)
+    sounds_by_word: dict[str, list[str]] = defaultdict(list)
     for line in raw.decode("utf-8").splitlines():
         entry, _, sounds = line.partition(" ")
         word = re.sub(r"\(\d+\)$", "", entry)
@@ -39,12 +51,17 @@ def main() -> None:
         count = sum(sound[-1].isdigit() for sound in sounds.partition("#")[0].split())
         if count and count not in counts[word]:
             counts[word].append(count)
+            phones = (sound.rstrip("012") for sound in sounds.partition("#")[0].split())
+            sounds_by_word[word].append("".join(CODES[phone] for phone in phones))
     groups: dict[str, list[str]] = defaultdict(list)
     for word, found in counts.items():
         if found:
             groups["/".join(map(str, found))].append(word)
     body = "".join(f"{key} {' '.join(sorted(groups[key]))}\n" for key in sorted(groups))
     TARGET.write_text(HEADER + body, encoding="utf-8", newline="\n")
+    # One pronunciation for each syllable count, in the same order as the counts.
+    entries = "".join(f"{word} {' '.join(found)}\n" for word, found in sorted(sounds_by_word.items()))
+    SOUNDS.write_text(entries, encoding="utf-8", newline="\n")
     print(f"{sum(map(len, groups.values()))} words -> {TARGET}")
 
 

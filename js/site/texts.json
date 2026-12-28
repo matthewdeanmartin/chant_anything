@@ -1,0 +1,403 @@
+[
+  {
+    "slug": "dhammapada",
+    "kind": "buddhist",
+    "name": "Dhammapada",
+    "title": "Chant the Dhammapada: the Twin-Verses",
+    "heading": "The Twin-Verses",
+    "description": "The opening of the Dhammapada in F. Max Müller’s translation, laid out so a group can chant it at first sight.",
+    "source": {
+      "name": "The Dhammapada",
+      "author": "F. Max Müller",
+      "role": "translator",
+      "date": "1881",
+      "url": "https://www.gutenberg.org/ebooks/2017",
+      "note": "Verses 1, 2 and 5. Public domain."
+    },
+    "text": "1. All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts. If a man speaks or acts with an evil thought, pain follows him, as the wheel follows the foot of the ox that draws the carriage.\n\n2. All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts. If a man speaks or acts with a pure thought, happiness follows him, like a shadow that never leaves him.\n\n5. For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule."
+  },
+  {
+    "slug": "four-vows",
+    "kind": "buddhist",
+    "name": "Four vows",
+    "title": "Chant the Four Vows in English",
+    "heading": "Four vows",
+    "description": "The four bodhisattva vows in plain English, laid out for chanting on one note with a steady drum.",
+    "source": {
+      "name": "The four bodhisattva vows",
+      "note": "Traditional, in this project’s own wording. Use your own group’s version if it has one."
+    },
+    "text": "Beings are numberless;\nI vow to free them.\nDelusions are endless;\nI vow to end them.\nThe teachings are boundless;\nI vow to learn them.\nThe Buddha's way is unsurpassed;\nI vow to live it."
+  },
+  {
+    "slug": "heart-sutra-mantra",
+    "kind": "buddhist",
+    "name": "Heart Sutra mantra",
+    "title": "Chant the Heart Sutra mantra: gate gate pāragate",
+    "heading": "The Heart Sutra mantra",
+    "lang": "sa-Latn",
+    "description": "Gate gate pāragate pārasaṃgate bodhi svāhā, split into syllables with a beat for each one.",
+    "source": {
+      "name": "The Heart Sutra",
+      "note": "Traditional Sanskrit."
+    },
+    "text": "Gate gate pāragate\npārasaṃgate\nbodhi svāhā!"
+  },
+  {
+    "slug": "heart-sutra",
+    "kind": "buddhist",
+    "name": "Heart Sutra",
+    "title": "Chant the Heart Sutra in English",
+    "heading": "The Heart Sutra, in English",
+    "description": "“Form here is emptiness, and emptiness indeed is form.” The heart of the shorter sutra, in an early English translation.",
+    "source": {
+      "name": "The Smaller Pragñâ-pâramitâ-hridaya-sûtra",
+      "author": "F. Max Müller",
+      "role": "translator",
+      "date": "1894",
+      "url": "https://sacred-texts.com/bud/sbe49/",
+      "note": "Abridged, with today’s spelling of the Sanskrit words. Public domain."
+    },
+    "text": "The venerable Bodhisattva Avalokiteshvara, performing his study in the deep Prajnaparamita, thought thus: There are the five Skandhas, and these he considered as by their nature empty.\n\nO Shariputra, he said, form here is emptiness, and emptiness indeed is form. Emptiness is not different from form, form is not different from emptiness. What is form that is emptiness, what is emptiness that is form.\n\nThe same applies to perception, name, conception, and knowledge.\n\nHere, O Shariputra, all things have the character of emptiness, they have no beginning, no end, they are faultless and not faultless, they are not imperfect and not perfect.\n\nTherefore, O Shariputra, in this emptiness there is no form, no perception, no name, no concepts, no knowledge. No eye, ear, nose, tongue, body, mind. No form, sound, smell, taste, touch, objects.\n\nTherefore one ought to know the great verse of the Prajnaparamita, the verse of the great wisdom, the unsurpassed verse, the peerless verse, which appeases all pain: O wisdom, gone, gone, gone to the other shore, landed at the other shore, Svaha!"
+  },
+  {
+    "slug": "metta",
+    "kind": "buddhist",
+    "name": "Metta Sutta",
+    "title": "Chant the Metta Sutta: goodwill to all beings",
+    "heading": "The Metta Sutta",
+    "description": "The Buddha’s words on goodwill, in the first complete English translation of the Sutta Nipata.",
+    "source": {
+      "name": "The Mettasutta",
+      "author": "V. Fausböll",
+      "role": "translator",
+      "date": "1881",
+      "url": "https://sacred-texts.com/bud/sbe10/",
+      "note": "Without the words the translator added in brackets. Public domain."
+    },
+    "text": "Whatever is to be done by one who is skilful in seeking what is good, having attained that tranquil state: Let him be able and upright and conscientious and of soft speech, gentle, not proud,\n\nAnd contented and easily supported and having few cares, unburdened and with his senses calmed and wise, not arrogant, without greediness in families.\n\nAnd let him not do anything mean for which others who are wise might reprove him; may all beings be happy and secure, may they be happy-minded.\n\nWhatever living beings there are, either feeble or strong, all either long or great, middle-sized, short, small or large,\n\nEither seen or which are not seen, and which live far or near, either born or seeking birth, may all creatures be happy-minded.\n\nLet no one deceive another, let him not despise another in any place, let him not out of anger or resentment wish harm to another.\n\nAs a mother at the risk of her life watches over her own child, her only child, so also let every one cultivate a boundless mind towards all beings.\n\nAnd let him cultivate goodwill towards all the world, a boundless mind, above and below and across, unobstructed, without hatred, without enmity.\n\nStanding, walking or sitting or lying, as long as he be awake, let him devote himself to this mind; this way of living they say is the best in this world."
+  },
+  {
+    "slug": "blessings",
+    "kind": "buddhist",
+    "name": "Blessings (Mangala Sutta)",
+    "title": "Chant the Mangala Sutta: the highest blessing",
+    "heading": "The highest blessing",
+    "description": "Every verse ends the same way, so everyone can join in by the third one.",
+    "source": {
+      "name": "The Mahâmaṅgalasutta",
+      "author": "V. Fausböll",
+      "role": "translator",
+      "date": "1881",
+      "url": "https://sacred-texts.com/bud/sbe10/",
+      "note": "Verses 1, 2 and 4 to 11, lightly trimmed. Public domain."
+    },
+    "text": "Many gods and men have devised blessings, longing for happiness: tell thou the highest blessing.\n\nNot cultivating the society of fools, but cultivating the society of wise men, worshipping those that are to be worshipped, this is the highest blessing.\n\nGreat learning and skill, well-learnt discipline, and well-spoken words, this is the highest blessing.\n\nWaiting on mother and father, protecting child and wife, and a quiet calling, this is the highest blessing.\n\nGiving alms, living religiously, protecting relatives, blameless deeds, this is the highest blessing.\n\nCeasing and abstaining from sin, refraining from intoxicating drink, perseverance in the Dhammas, this is the highest blessing.\n\nReverence and humility, contentment and gratitude, the hearing of the Dhamma at due seasons, this is the highest blessing.\n\nPatience and pleasant speech, intercourse with Samanas, religious conversation at due seasons, this is the highest blessing.\n\nPenance and chastity, discernment of the noble truths, and the realisation of Nibbana, this is the highest blessing.\n\nHe whose mind is not shaken when he is touched by the things of the world, but remains free from sorrow, free from defilement, and secure, this is the highest blessing."
+  },
+  {
+    "slug": "three-refuges",
+    "kind": "buddhist",
+    "name": "Three Refuges",
+    "title": "Chant the Three Refuges in Pali",
+    "heading": "The Three Refuges",
+    "description": "Buddhaṃ saraṇaṃ gacchāmi: taking refuge in the Buddha, the teaching and the community, three times over.",
+    "lang": "pi-Latn",
+    "source": {
+      "name": "The Three Refuges",
+      "note": "Traditional Pali. “I go to the Buddha for refuge; I go to the Dhamma for refuge; I go to the Sangha for refuge,” then again a second and a third time."
+    },
+    "text": "Buddhaṃ saraṇaṃ gacchāmi\nDhammaṃ saraṇaṃ gacchāmi\nSaṅghaṃ saraṇaṃ gacchāmi\n\nDutiyampi buddhaṃ saraṇaṃ gacchāmi\nDutiyampi dhammaṃ saraṇaṃ gacchāmi\nDutiyampi saṅghaṃ saraṇaṃ gacchāmi\n\nTatiyampi buddhaṃ saraṇaṃ gacchāmi\nTatiyampi dhammaṃ saraṇaṃ gacchāmi\nTatiyampi saṅghaṃ saraṇaṃ gacchāmi"
+  },
+  {
+    "slug": "diamond-sutra-verse",
+    "kind": "buddhist",
+    "name": "Diamond Sutra verse",
+    "title": "Chant the closing verse of the Diamond Sutra",
+    "heading": "Stars, darkness, a lamp",
+    "description": "The verse that ends the Diamond Sutra. Short enough to repeat until you know it.",
+    "source": {
+      "name": "The Vagrakkhedikâ, or Diamond-cutter",
+      "author": "F. Max Müller",
+      "role": "translator",
+      "date": "1894",
+      "url": "https://sacred-texts.com/bud/sbe49/",
+      "note": "The closing verse. Public domain."
+    },
+    "text": "Stars, darkness, a lamp, a phantom, dew, a bubble.\nA dream, a flash of lightning, and a cloud:\nthus we should look upon the world."
+  },
+  {
+    "slug": "mit",
+    "kind": "software",
+    "name": "MIT License",
+    "title": "Chant the MIT License",
+    "heading": "The MIT License",
+    "description": "The complete MIT License, laid out for chanting on one note with a drum and bells. Permission is hereby granted.",
+    "source": {
+      "name": "The MIT License",
+      "url": "https://opensource.org/license/mit",
+      "note": "All three paragraphs, warranty disclaimer included. Add your own copyright line."
+    },
+    "text": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+  },
+  {
+    "slug": "isc",
+    "kind": "software",
+    "name": "ISC License",
+    "title": "Chant the ISC License",
+    "heading": "The ISC License",
+    "description": "The MIT License with the extra words taken out. Two paragraphs.",
+    "source": {
+      "name": "The ISC License",
+      "url": "https://spdx.org/licenses/ISC.html",
+      "note": "Add your own copyright line."
+    },
+    "text": "Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE."
+  },
+  {
+    "slug": "0bsd",
+    "kind": "software",
+    "name": "Zero-Clause BSD",
+    "title": "Chant the Zero-Clause BSD License",
+    "heading": "The Zero-Clause BSD License",
+    "description": "The ISC License without its one condition.",
+    "source": {
+      "name": "The Zero-Clause BSD License",
+      "url": "https://spdx.org/licenses/0BSD.html",
+      "note": "Add your own copyright line."
+    },
+    "text": "Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE."
+  },
+  {
+    "slug": "bsd-3-clause",
+    "kind": "software",
+    "name": "BSD 3-Clause",
+    "title": "Chant the BSD 3-Clause License",
+    "heading": "The BSD 3-Clause License",
+    "description": "Three numbered conditions and one long disclaimer.",
+    "source": {
+      "name": "The BSD 3-Clause License",
+      "url": "https://spdx.org/licenses/BSD-3-Clause.html",
+      "note": "Add your own copyright line."
+    },
+    "text": "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\n3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+  },
+  {
+    "slug": "zlib",
+    "kind": "software",
+    "name": "zlib License",
+    "title": "Chant the zlib License",
+    "heading": "The zlib License",
+    "description": "Do not claim you wrote it, and say so if you changed it.",
+    "source": {
+      "name": "The zlib License",
+      "url": "https://spdx.org/licenses/Zlib.html",
+      "note": "Add your own copyright line."
+    },
+    "text": "This software is provided 'as-is', without any express or implied warranty. In no event will the authors be held liable for any damages arising from the use of this software.\n\nPermission is granted to anyone to use this software for any purpose, including commercial applications, and to alter it and redistribute it freely, subject to the following restrictions:\n\n1. The origin of this software must not be misrepresented; you must not claim that you wrote the original software. If you use this software in a product, an acknowledgment in the product documentation would be appreciated but is not required.\n\n2. Altered source versions must be plainly marked as such, and must not be misrepresented as being the original software.\n\n3. This notice may not be removed or altered from any source distribution."
+  },
+  {
+    "slug": "boost",
+    "kind": "software",
+    "name": "Boost License",
+    "title": "Chant the Boost Software License",
+    "heading": "The Boost Software License",
+    "description": "The C++ libraries’ license, whose second paragraph is a single sentence.",
+    "source": {
+      "name": "The Boost Software License 1.0",
+      "url": "https://spdx.org/licenses/BSL-1.0.html",
+      "note": "Everything after the title.",
+      "date": "2003-08-17"
+    },
+    "text": "Permission is hereby granted, free of charge, to any person or organization obtaining a copy of the software and accompanying documentation covered by this license (the \"Software\") to use, reproduce, display, distribute, execute, and transmit the Software, and to prepare derivative works of the Software, and to permit third-parties to whom the Software is furnished to do so, all subject to the following:\n\nThe copyright notices in the Software and this entire statement, including the above license grant, this restriction and the following disclaimer, must be included in all copies of the Software, in whole or in part, and all derivative works of the Software, unless such copies or derivative works are solely in the form of machine-executable object code generated by a source language processor.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+  },
+  {
+    "slug": "unlicense",
+    "kind": "software",
+    "name": "The Unlicense",
+    "title": "Chant the Unlicense",
+    "heading": "The Unlicense",
+    "description": "A dedication to the public domain, “in perpetuity of all present and future rights”.",
+    "source": {
+      "name": "The Unlicense",
+      "url": "https://spdx.org/licenses/Unlicense.html",
+      "note": "Everything but the closing link."
+    },
+    "text": "This is free and unencumbered software released into the public domain.\n\nAnyone is free to copy, modify, publish, use, compile, sell, or distribute this software, either in source code form or as a compiled binary, for any purpose, commercial or non-commercial, and by any means.\n\nIn jurisdictions that recognize copyright laws, the author or authors of this software dedicate any and all copyright interest in the software to the public domain. We make this dedication for the benefit of the public at large and to the detriment of our heirs and successors. We intend this dedication to be an overt act of relinquishment in perpetuity of all present and future rights to this software under copyright law.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+  },
+  {
+    "slug": "json-license",
+    "kind": "software",
+    "name": "JSON License",
+    "title": "Chant the JSON License: Good, not Evil",
+    "heading": "The JSON License",
+    "description": "The MIT License plus one precept: “The Software shall be used for Good, not Evil.”",
+    "source": {
+      "name": "The JSON License",
+      "url": "https://spdx.org/licenses/JSON.html",
+      "note": "Add your own copyright line.",
+      "date": "2002"
+    },
+    "text": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nThe Software shall be used for Good, not Evil.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+  },
+  {
+    "slug": "beerware",
+    "kind": "software",
+    "name": "Beerware",
+    "title": "Chant the Beerware License",
+    "heading": "The Beerware License",
+    "description": "Keep the notice, and if we meet some day, you can buy me a beer.",
+    "source": {
+      "name": "The Beer-Ware License",
+      "url": "https://spdx.org/licenses/Beerware.html",
+      "note": "Revision 42. Put your own name where the author’s was.",
+      "author": "Poul-Henning Kamp",
+      "role": "author"
+    },
+    "text": "As long as you retain this notice you can do whatever you want with this stuff. If we meet some day, and you think this stuff is worth it, you can buy me a beer in return."
+  },
+  {
+    "slug": "sqlite-blessing",
+    "kind": "software",
+    "name": "SQLite Blessing",
+    "title": "Chant the SQLite Blessing",
+    "heading": "The SQLite Blessing",
+    "description": "What SQLite’s source code has in place of a license. It was a chant all along.",
+    "source": {
+      "name": "The SQLite Blessing",
+      "url": "https://spdx.org/licenses/blessing.html",
+      "note": "In every SQLite source file. Public domain."
+    },
+    "text": "May you do good and not evil.\nMay you find forgiveness for yourself and forgive others.\nMay you share freely, never taking more than you give."
+  },
+  {
+    "slug": "zen-of-python",
+    "kind": "software",
+    "name": "Zen of Python",
+    "title": "Chant the Zen of Python",
+    "heading": "The Zen of Python",
+    "description": "Nineteen aphorisms for programmers, already printed one to a line.",
+    "source": {
+      "name": "The Zen of Python",
+      "author": "Tim Peters",
+      "role": "author",
+      "date": "2004-08-19",
+      "url": "https://peps.python.org/pep-0020/",
+      "note": "PEP 20. Public domain."
+    },
+    "text": "Beautiful is better than ugly.\nExplicit is better than implicit.\nSimple is better than complex.\nComplex is better than complicated.\nFlat is better than nested.\nSparse is better than dense.\nReadability counts.\nSpecial cases aren't special enough to break the rules.\nAlthough practicality beats purity.\nErrors should never pass silently.\nUnless explicitly silenced.\nIn the face of ambiguity, refuse the temptation to guess.\nThere should be one, and preferably only one, obvious way to do it.\nAlthough that way may not be obvious at first unless you're Dutch.\nNow is better than never.\nAlthough never is often better than right now.\nIf the implementation is hard to explain, it's a bad idea.\nIf the implementation is easy to explain, it may be a good idea.\nNamespaces are one honking great idea: let's do more of those!"
+  },
+  {
+    "slug": "tao",
+    "kind": "wisdom",
+    "name": "Tao Te Ching 1",
+    "title": "Chant the Tao Te Ching: the first chapter",
+    "heading": "The Tao that can be trodden",
+    "description": "The first chapter of the Tao Te Ching, in James Legge’s translation.",
+    "source": {
+      "name": "The Tao Teh King",
+      "author": "James Legge",
+      "role": "translator",
+      "date": "1891",
+      "url": "https://www.gutenberg.org/ebooks/216",
+      "note": "Chapter 1, without the words added in brackets. Public domain."
+    },
+    "text": "The Tao that can be trodden is not the enduring and unchanging Tao. The name that can be named is not the enduring and unchanging name.\n\nHaving no name, it is the Originator of heaven and earth; having a name, it is the Mother of all things.\n\nAlways without desire we must be found,\nIf its deep mystery we would sound;\nBut if desire always within us be,\nIts outer fringe is all that we shall see.\n\nUnder these two aspects, it is really the same; but as development takes place, it receives the different names. Together we call them the Mystery. Where the Mystery is the deepest is the gate of all that is subtle and wonderful."
+  },
+  {
+    "slug": "psalm-23",
+    "kind": "wisdom",
+    "name": "Psalm 23",
+    "title": "Chant Psalm 23 on one note",
+    "heading": "Psalm 23",
+    "description": "“The Lord is my shepherd,” for a group that has no organist.",
+    "source": {
+      "name": "The King James Bible",
+      "date": "1611",
+      "url": "https://www.gutenberg.org/ebooks/10",
+      "note": "Psalm 23, in the usual modern printing."
+    },
+    "text": "The Lord is my shepherd; I shall not want.\n\nHe maketh me to lie down in green pastures: he leadeth me beside the still waters.\n\nHe restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake.\n\nYea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.\n\nThou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over.\n\nSurely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the Lord for ever."
+  },
+  {
+    "slug": "jabberwocky",
+    "kind": "poems",
+    "name": "Jabberwocky",
+    "title": "Chant Jabberwocky",
+    "heading": "Jabberwocky",
+    "description": "Half the words are not in any dictionary, so this is a good test of the syllable guesser.",
+    "source": {
+      "name": "Through the Looking-Glass",
+      "author": "Lewis Carroll",
+      "role": "author",
+      "date": "1871",
+      "url": "https://www.gutenberg.org/ebooks/12",
+      "note": "The whole poem. Public domain."
+    },
+    "text": "’Twas brillig, and the slithy toves\nDid gyre and gimble in the wabe;\nAll mimsy were the borogoves,\nAnd the mome raths outgrabe.\n\n“Beware the Jabberwock, my son!\nThe jaws that bite, the claws that catch!\nBeware the Jubjub bird, and shun\nThe frumious Bandersnatch!”\n\nHe took his vorpal sword in hand:\nLong time the manxome foe he sought—\nSo rested he by the Tumtum tree,\nAnd stood awhile in thought.\n\nAnd as in uffish thought he stood,\nThe Jabberwock, with eyes of flame,\nCame whiffling through the tulgey wood,\nAnd burbled as it came!\n\nOne, two! One, two! And through and through\nThe vorpal blade went snicker-snack!\nHe left it dead, and with its head\nHe went galumphing back.\n\n“And hast thou slain the Jabberwock?\nCome to my arms, my beamish boy!\nO frabjous day! Callooh! Callay!”\nHe chortled in his joy.\n\n’Twas brillig, and the slithy toves\nDid gyre and gimble in the wabe;\nAll mimsy were the borogoves,\nAnd the mome raths outgrabe."
+  },
+  {
+    "slug": "ozymandias",
+    "kind": "poems",
+    "name": "Ozymandias",
+    "title": "Chant Ozymandias",
+    "heading": "Ozymandias",
+    "description": "“Look on my works, ye Mighty, and despair!” A sonnet about impermanence.",
+    "source": {
+      "name": "Ozymandias",
+      "author": "Percy Bysshe Shelley",
+      "role": "author",
+      "date": "1818",
+      "url": "https://www.gutenberg.org/ebooks/4800",
+      "note": "The whole sonnet. Public domain."
+    },
+    "text": "I met a traveller from an antique land\nWho said: Two vast and trunkless legs of stone\nStand in the desert… Near them, on the sand,\nHalf sunk, a shattered visage lies, whose frown,\nAnd wrinkled lip, and sneer of cold command,\nTell that its sculptor well those passions read\nWhich yet survive, stamped on these lifeless things,\nThe hand that mocked them, and the heart that fed:\nAnd on the pedestal these words appear:\n‘My name is Ozymandias, king of kings:\nLook on my works, ye Mighty, and despair!’\nNothing beside remains. Round the decay\nOf that colossal wreck, boundless and bare\nThe lone and level sands stretch far away."
+  },
+  {
+    "slug": "gettysburg",
+    "kind": "speeches",
+    "name": "Gettysburg Address",
+    "title": "Chant the Gettysburg Address",
+    "heading": "The Gettysburg Address",
+    "description": "The opening of Lincoln’s Gettysburg Address, laid out for chanting: one note, one syllable to a beat.",
+    "source": {
+      "name": "The Gettysburg Address",
+      "author": "Abraham Lincoln",
+      "role": "author",
+      "date": "1863-11-19",
+      "note": "The first two sentences. Public domain."
+    },
+    "text": "Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.\n\nNow we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure."
+  },
+  {
+    "slug": "declaration",
+    "kind": "speeches",
+    "name": "Declaration of Independence",
+    "title": "Chant the Declaration of Independence",
+    "heading": "The Declaration of Independence",
+    "description": "The opening, from “When in the Course of human events” to “the consent of the governed”.",
+    "source": {
+      "name": "The Declaration of Independence",
+      "author": "Thomas Jefferson",
+      "role": "author",
+      "date": "1776-07-04",
+      "url": "https://www.gutenberg.org/ebooks/1",
+      "note": "The first two sentences and part of the third. Public domain."
+    },
+    "text": "When in the Course of human events, it becomes necessary for one people to dissolve the political bands which have connected them with another, and to assume, among the Powers of the earth, the separate and equal station to which the Laws of Nature and of Nature’s God entitle them, a decent respect to the opinions of mankind requires that they should declare the causes which impel them to the separation.\n\nWe hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty, and the pursuit of Happiness. That to secure these rights, Governments are instituted among Men, deriving their just powers from the consent of the governed."
+  },
+  {
+    "slug": "constitution",
+    "kind": "speeches",
+    "name": "U.S. Constitution",
+    "title": "Chant the Preamble to the U.S. Constitution",
+    "heading": "We the People",
+    "description": "The Preamble to the Constitution: one sentence, 52 words.",
+    "source": {
+      "name": "The Constitution of the United States",
+      "date": "1787-09-17",
+      "url": "https://www.gutenberg.org/ebooks/5",
+      "note": "The Preamble. Public domain."
+    },
+    "text": "We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America."
+  }
+]
