@@ -77,6 +77,11 @@ The site has two. The reading robot is your device's own speech, a line at a tim
 experiment: a small formant synthesizer (`js/site/robot/`) that sings each syllable on one note, on the beat. It is
 not in the published libraries.
 
+## Offline
+
+The site saves a copy of itself on the first visit (`js/site/sw.js`). A page always comes from the saved copy, and
+a new version replaces it in the background, so after `make serve` rebuilds, reload twice to see a change.
+
 ## Development
 
 You need [uv](https://docs.astral.sh/uv/), Node 26 and make. `make help` lists the targets; `make check` runs what CI runs.

@@ -1,4 +1,4 @@
-"""Draw the 1200x630 previews that social sites show for each page. Needs the `pdf` extra for Pillow."""
+"""Draw the app icons, and the 1200x630 previews that social sites show for each page. Needs the `pdf` extra for Pillow."""
 
 from __future__ import annotations
 
@@ -46,8 +46,25 @@ def card(name: str, heading: str, text: str) -> None:
     image.save(SITE / "share" / f"{name}.png", optimize=True)
 
 
+def icon(name: str, size: int, *, ring: float, corner: float = 0) -> None:
+    """Draw the circle of icon.svg, for devices that want pixels."""
+    big = size * 4  # Pillow draws jagged curves, so shrink a larger one.
+    image = Image.new("RGBA", (big, big))
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((0, 0, big - 1, big - 1), big * corner, fill=MARK)
+    edge = big * (0.5 - ring)
+    draw.ellipse((edge, edge, big - edge, big - edge), outline=PAPER, width=round(big * ring * 0.34))
+    image.resize((size, size), Image.Resampling.LANCZOS).save(SITE / "icons" / f"{name}.png", optimize=True)
+
+
 def main() -> None:
-    """Draw a card for the home page and one for each text."""
+    """Draw the app icons, a card for the home page and one for each text."""
+    (SITE / "icons").mkdir(exist_ok=True)
+    icon("192", 192, ring=0.32, corner=0.22)
+    icon("512", 512, ring=0.32, corner=0.22)
+    # Phones cut these to their own shape.
+    icon("apple", 180, ring=0.3)
+    icon("maskable", 512, ring=0.27)
     texts = json.loads((SITE / "texts.json").read_text(encoding="utf-8"))
     card("home", "Chant Anything", texts[0]["text"].partition(" ")[2])
     for text in texts:

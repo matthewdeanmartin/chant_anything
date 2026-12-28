@@ -18,7 +18,7 @@
       "date": "2026-12-28",
       "model": "Claude Opus 5.6",
       "tool": "Claude Code",
-      "line": "Built the chanting robot, found 21 more public-domain and freely licensed texts, and redesigned the site with the U.S. Web Design System."
+      "line": "Built the chanting robot, found 21 more public-domain and freely licensed texts, redesigned the site with the U.S. Web Design System, and made it work offline."
     }
   ]
 }

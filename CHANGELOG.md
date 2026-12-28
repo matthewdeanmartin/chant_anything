@@ -16,4 +16,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reading robot that says each line in a voice from the device.
 - Chanting robot (experimental) that sings each syllable on one note, in time with the drum.
 - Help and About pages.
+- Website works offline after the first visit and can be installed as an app.
 - AI credits, colophon, sitemap, `llms.txt`, `humans.txt`, link previews and structured data.

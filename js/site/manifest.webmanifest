@@ -1,0 +1,19 @@
+{
+  "id": "/chant_anything/",
+  "name": "Chant Anything",
+  "short_name": "Chant",
+  "description": "Make any text chantable: one note, one syllable to a beat, no rehearsal.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f4a45",
+  "icons": [
+    { "src": "icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "icons/192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "icons/512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "icons/maskable.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "Pick a text", "url": "texts/" }]
+}

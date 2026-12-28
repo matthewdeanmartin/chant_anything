@@ -1,5 +1,6 @@
 // Drives the built site in the Chrome that is already installed. Run with `npm run test:site`.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -17,6 +18,7 @@ const TYPES: Record<string, string> = {
   '.css': 'text/css',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webmanifest': 'application/manifest+json',
 };
 const site = new URL('../../_site/', import.meta.url);
 const TEXTS: { slug: string; kind: string }[] = JSON.parse(
@@ -25,11 +27,19 @@ const TEXTS: { slug: string; kind: string }[] = JSON.parse(
 const PAGES = ['texts/', 'help/', 'about/', 'ai/', 'colophon/'];
 const file = (path: string): Promise<string> => readFile(new URL(path, site), 'utf8');
 
+/** Lets a test unplug the server, or publish another version of a file. */
+let offline = false;
+const replaced = new Map<string, string>();
+const fetched: string[] = [];
+
 // Serves the site where GitHub Pages does, so paths are tested as published.
 const server = createServer((request, response) => {
   const path = new URL(request.url ?? '/', 'http://localhost').pathname.replace(BASE, '');
   const name = path === '' || path.endsWith('/') ? `${path}index.html` : path;
-  readFile(new URL(name, site)).then(
+  if (offline) return void request.destroy();
+  fetched.push(name);
+  const other = replaced.get(name);
+  (other === undefined ? readFile(new URL(name, site)) : Promise.resolve(other)).then(
     (body) => response.setHeader('content-type', TYPES[extname(name)] ?? 'text/plain').end(body),
     async () => {
       response.statusCode = 404;
@@ -359,6 +369,86 @@ test('the reading robot stays on the device and knows the mantra', async () => {
     {},
     fakeVoices,
   );
+});
+
+test('after one visit the site works offline, and updates itself', async () => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const version = (): Promise<string[]> => page.evaluate(() => caches.keys());
+  const saved = (): Promise<unknown> =>
+    page.waitForFunction(() => document.querySelector('#saved')?.textContent !== '');
+  try {
+    await page.goto(`${home}help/`);
+    await saved();
+    const [first] = await version();
+    await context.setOffline(true);
+    offline = true;
+    for (const path of ['', 'mit/', 'texts/?kind=poems']) {
+      await page.goto(home + path);
+      await page.waitForSelector(path.startsWith('texts') ? '#filter:not([hidden])' : '.marks');
+    }
+    await page.goto(`${home}no-such-page/`);
+    assert.match((await page.textContent('h1')) ?? '', /silence/);
+    await page.goto(`${home}four-vows/`);
+    await page.click('#sing');
+    await page.waitForSelector('.now', { timeout: 15_000 });
+
+    // Publish a new help page, but at first serve files that do not match the list.
+    await context.setOffline(false);
+    offline = false;
+    const help = await file('help/index.html');
+    const changed = help.replace('<h1>Help</h1>', '<h1>Newer help</h1>');
+    const hash = (text: string): string =>
+      `sha256-${createHash('sha256').update(text).digest('base64')}`;
+    const worker = await file('sw.js');
+    assert.ok(worker.includes(hash(help)));
+    replaced.set(
+      'sw.js',
+      worker.replace(hash(help), hash(changed)).replace("VERSION = '", "VERSION = 'new"),
+    );
+    fetched.length = 0;
+    await page.goto(`${home}help/`);
+    // Playwright does not wait for promises in waitForFunction, so follow the install in the page.
+    const outcome = await page.evaluate(async () => {
+      const found = await navigator.serviceWorker.getRegistration();
+      const next = new Promise<string>((resolve) => {
+        const follow = (): void => {
+          const worker = found?.installing;
+          worker?.addEventListener('statechange', () => resolve(worker.state));
+        };
+        if (found?.installing) follow();
+        else found?.addEventListener('updatefound', follow);
+      });
+      await found?.update().catch(() => undefined);
+      return next;
+    });
+    assert.equal(outcome, 'redundant', 'a half-published site is not saved');
+    assert.deepEqual(await version(), [first]);
+    await page.reload();
+    assert.equal(await page.textContent('h1'), 'Help');
+
+    replaced.set('help/index.html', changed);
+    await page.goto(`${home}about/`);
+    const deadline = Date.now() + 15_000;
+    while ((await version()).includes(first ?? '') && Date.now() < deadline) {
+      await page.evaluate(async () => {
+        const found = await navigator.serviceWorker.getRegistration();
+        await found?.update().catch(() => undefined);
+      });
+      await page.waitForTimeout(200);
+    }
+    const now = await version();
+    assert.equal(now.length, 1);
+    assert.notEqual(now[0], first);
+    await page.goto(`${home}help/`);
+    assert.equal(await page.textContent('h1'), 'Newer help');
+    const again = new Set(fetched.filter((name) => name !== 'sw.js'));
+    assert.deepEqual([...again], ['help/index.html'], 'only what changed is downloaded');
+  } finally {
+    offline = false;
+    replaced.clear();
+    await context.close();
+  }
 });
 
 test('no accessibility problems that axe can find', async () => {
