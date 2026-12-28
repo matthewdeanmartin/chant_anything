@@ -1,0 +1,1813 @@
+[
+ {
+  "beats": 8,
+  "pace": "even",
+  "stanzas": [
+   {
+    "label": "1",
+    "lines": [
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "All"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "that"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "we"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "are"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "is"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "the"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "re",
+         "sult"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 0
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "of"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "what"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "we"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "have"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "thought"
+        ],
+        "trail": ":",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 2,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "it"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "is"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "found",
+         "ed"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "on"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "our"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "lexicon"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "thoughts"
+        ],
+        "trail": ",",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "it"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "is"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "made"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "up"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "of"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "our"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "lexicon"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "thoughts"
+        ],
+        "trail": ".",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "If"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "a"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "man"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "speaks"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "or"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "acts"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 1,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "with"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "an"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "e",
+         "vil"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "thought"
+        ],
+        "trail": ",",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 2,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "pain"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "fol",
+         "lows"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "him"
+        ],
+        "trail": ",",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 3,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "as"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "the"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "wheel"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "fol",
+         "lows"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "the"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "foot"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "of"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "the"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "ox"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "that"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "draws"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "the"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "car",
+         "riage"
+        ],
+        "trail": ".",
+        "beats": 2,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 0
+     }
+    ]
+   },
+   {
+    "label": "5",
+    "lines": [
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "For"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "ha",
+         "tred"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "does"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "not"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "cease"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 1,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "by"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "ha",
+         "tred"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "at"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "a",
+         "ny"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "time"
+        ],
+        "trail": ":",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "ha",
+         "tred"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "ceas",
+         "es"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "by"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "love"
+        ],
+        "trail": ",",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 1,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "this"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "is"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "an"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "old"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "rule"
+        ],
+        "trail": ".",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 2,
+      "breath": 1
+     }
+    ]
+   }
+  ],
+  "guesses": []
+ },
+ {
+  "beats": 8,
+  "pace": "even",
+  "stanzas": [
+   {
+    "label": "",
+    "lines": [
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "Ga",
+         "te"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "lexicon"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "ga",
+         "te"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "lexicon"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "pā",
+         "ra",
+         "ga",
+         "te"
+        ],
+        "trail": "",
+        "beats": 4,
+        "source": "lexicon"
+       }
+      ],
+      "hold": 0,
+      "breath": 0
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "pā",
+         "ra",
+         "saṃ",
+         "ga",
+         "te"
+        ],
+        "trail": "",
+        "beats": 5,
+        "source": "lexicon"
+       }
+      ],
+      "hold": 2,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "bo",
+         "dhi"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "lexicon"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "svā",
+         "hā"
+        ],
+        "trail": "!",
+        "beats": 2,
+        "source": "lexicon"
+       }
+      ],
+      "hold": 3,
+      "breath": 1
+     }
+    ]
+   },
+   {
+    "label": "",
+    "lines": [
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "The"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "gar",
+         "den"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "gate"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "is"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "o",
+         "pen"
+        ],
+        "trail": ".",
+        "beats": 2,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     }
+    ]
+   }
+  ],
+  "guesses": []
+ },
+ {
+  "beats": 12,
+  "pace": "even",
+  "stanzas": [
+   {
+    "label": "",
+    "lines": [
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "Be",
+         "ings"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "are"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "num",
+         "ber",
+         "less"
+        ],
+        "trail": ";",
+        "beats": 3,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 5,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "I"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "vow"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "to"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "free"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "them"
+        ],
+        "trail": ".",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 6,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "De",
+         "lu",
+         "sions"
+        ],
+        "trail": "",
+        "beats": 3,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "are"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "end",
+         "less"
+        ],
+        "trail": ";",
+        "beats": 2,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 5,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "I"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "vow"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "to"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "end"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "them"
+        ],
+        "trail": ".",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 6,
+      "breath": 1
+     }
+    ]
+   }
+  ],
+  "guesses": []
+ },
+ {
+  "beats": 8,
+  "pace": "flowing",
+  "stanzas": [
+   {
+    "label": "",
+    "lines": [
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "Be",
+         "ings"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "are"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "num",
+         "ber",
+         "less"
+        ],
+        "trail": ";",
+        "beats": 3,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "I"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "vow"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "to"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "free"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "them"
+        ],
+        "trail": ".",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     }
+    ]
+   }
+  ],
+  "guesses": []
+ },
+ {
+  "beats": 16,
+  "pace": "even",
+  "stanzas": [
+   {
+    "label": "",
+    "lines": [
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "A",
+         "va",
+         "lo",
+         "ki",
+         "teś",
+         "va",
+         "ra"
+        ],
+        "trail": ",",
+        "beats": 7,
+        "source": "lexicon"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "the"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "bo",
+         "dhi",
+         "satt",
+         "va’s"
+        ],
+        "trail": "",
+        "beats": 4,
+        "source": "lexicon"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "self-",
+         "na",
+         "ture"
+        ],
+        "trail": "—",
+        "beats": 3,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "ev",
+         "ery"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "lexicon"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "hour"
+        ],
+        "trail": " —",
+        "beats": 1,
+        "source": "lexicon"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "and"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "Ā",
+         "nā",
+         "pā",
+         "na",
+         "sa",
+         "ti"
+        ],
+        "trail": "",
+        "beats": 6,
+        "source": "guess"
+       },
+       {
+        "lead": "(",
+        "syllables": [
+         "mind",
+         "ful",
+         "ness"
+        ],
+        "trail": ") …",
+        "beats": 3,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 2,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "1984"
+        ],
+        "trail": "!",
+        "beats": 4,
+        "source": "guess"
+       }
+      ],
+      "hold": 11,
+      "breath": 1
+     }
+    ]
+   }
+  ],
+  "guesses": [
+   "Ānāpānasati",
+   "1984"
+  ]
+ },
+ {
+  "beats": 8,
+  "pace": "even",
+  "stanzas": [
+   {
+    "label": "",
+    "lines": [
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "E",
+         "ve",
+         "ry"
+        ],
+        "trail": "",
+        "beats": 3,
+        "source": "given"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "e",
+         "ve",
+         "ning"
+        ],
+        "trail": "",
+        "beats": 3,
+        "source": "given"
+       }
+      ],
+      "hold": 1,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "Kṛṣ",
+         "ṇa's"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "given"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "wheel"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "turned"
+        ],
+        "trail": ".",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 3,
+      "breath": 1
+     }
+    ]
+   }
+  ],
+  "guesses": []
+ },
+ {
+  "beats": 4,
+  "pace": "even",
+  "stanzas": [
+   {
+    "label": "",
+    "lines": [
+     {
+      "words": [
+       {
+        "lead": "\"",
+        "syllables": [
+         "Per",
+         "mis",
+         "sion"
+        ],
+        "trail": "",
+        "beats": 3,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "is"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "here",
+         "by"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "grant",
+         "ed"
+        ],
+        "trail": ",",
+        "beats": 2,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 1,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "free"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "of"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "charge"
+        ],
+        "trail": ",\"",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "to"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "a",
+         "ny"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "per",
+         "son's"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 1,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "DVD"
+        ],
+        "trail": ",",
+        "beats": 3,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "dogs"
+        ],
+        "trail": "'",
+        "beats": 1,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "XYZ",
+         "ZY"
+        ],
+        "trail": ",",
+        "beats": 2,
+        "source": "guess"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "&"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "guess"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "the"
+        ],
+        "trail": "",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 1,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "hip",
+         "po",
+         "po",
+         "ta",
+         "mus",
+         "es"
+        ],
+        "trail": ".",
+        "beats": 6,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 1,
+      "breath": 1
+     }
+    ]
+   }
+  ],
+  "guesses": [
+   "XYZZY",
+   "&"
+  ]
+ },
+ {
+  "beats": 5,
+  "pace": "even",
+  "stanzas": [
+   {
+    "label": "",
+    "lines": [
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "su",
+         "per",
+         "ca",
+         "li",
+         "fra",
+         "gi",
+         "lis",
+         "ti",
+         "cex",
+         "pi",
+         "a",
+         "li",
+         "do",
+         "ci",
+         "ous"
+        ],
+        "trail": "",
+        "beats": 15,
+        "source": "guess"
+       }
+      ],
+      "hold": 0,
+      "breath": 0
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "ga",
+         "te"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "given"
+       }
+      ],
+      "hold": 2,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "non",
+         "in",
+         "fringe",
+         "ment"
+        ],
+        "trail": "",
+        "beats": 4,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 0,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "sub",
+         "li",
+         "cense"
+        ],
+        "trail": "",
+        "beats": 3,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 1,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "mer",
+         "chant",
+         "a",
+         "bil",
+         "i",
+         "ty"
+        ],
+        "trail": "",
+        "beats": 6,
+        "source": "lexicon"
+       }
+      ],
+      "hold": 3,
+      "breath": 1
+     }
+    ]
+   }
+  ],
+  "guesses": [
+   "supercalifragilisticexpialidocious"
+  ]
+ },
+ {
+  "beats": 8,
+  "pace": "even",
+  "stanzas": [
+   {
+    "label": "",
+    "lines": [
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "Past",
+         "ed"
+        ],
+        "trail": "",
+        "beats": 2,
+        "source": "dictionary"
+       },
+       {
+        "lead": "",
+        "syllables": [
+         "da",
+         "ta"
+        ],
+        "trail": ":",
+        "beats": 2,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 3,
+      "breath": 1
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "biabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabia"
+        ],
+        "trail": "",
+        "beats": 80,
+        "source": "guess"
+       }
+      ],
+      "hold": 0,
+      "breath": 0
+     },
+     {
+      "words": [
+       {
+        "lead": "",
+        "syllables": [
+         "ends"
+        ],
+        "trail": ".",
+        "beats": 1,
+        "source": "dictionary"
+       }
+      ],
+      "hold": 6,
+      "breath": 1
+     }
+    ]
+   }
+  ],
+  "guesses": [
+   "biabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabiabia"
+  ]
+ },
+ {
+  "beats": 8,
+  "pace": "even",
+  "stanzas": [],
+  "guesses": []
+ }
+]

@@ -1,0 +1,119 @@
+  <body class="{{class}}" data-preset="{{preset}}">
+    <a class="skip" href="#paper">Skip to the chant sheet</a>
+    <header>
+      {{brand}}
+      <nav aria-label="Ready-made chants">
+        <ul>
+          {{presets}}
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="intro">{{intro}}</div>
+      <noscript>
+        <p class="note">You can read this sheet without JavaScript, but not change or play it.</p>
+      </noscript>
+      <div class="columns">
+      <section id="editor" aria-label="Your text">
+        <label for="text" class="hidden">Text to chant</label>
+        <textarea id="text" spellcheck="false" placeholder="Paste anything here"></textarea>
+        <p class="note">Your text stays in this browser.</p>
+
+        <div class="settings">
+          <label for="beats">Beats in a line <span id="beats-value" aria-hidden="true"></span></label>
+          <input id="beats" type="range" min="4" max="16" />
+          <label for="pace">Line length</label>
+          <select id="pace">
+            <option value="even">Even, held to fill</option>
+            <option value="flowing">Flowing, pause to breathe</option>
+          </select>
+          <label for="newlines">Line ends in the text</label>
+          <select id="newlines">
+            <option value="auto">Keep in verse only</option>
+            <option value="keep">Always keep</option>
+            <option value="reflow">Ignore</option>
+          </select>
+          <label for="dots">Syllable dots</label>
+          <select id="dots">
+            <option value="hard">Longer words</option>
+            <option value="all">Every word</option>
+            <option value="none">Off</option>
+          </select>
+          <label for="view">Show as</label>
+          <select id="view">
+            <option value="lines">Lines</option>
+            <option value="grid">One column a beat</option>
+          </select>
+          <label for="voice" class="voice" hidden>Robot voice</label>
+          <select id="voice" class="voice" hidden></select>
+        </div>
+
+        <div id="check" hidden>
+          <h2>Check these words</h2>
+          <p class="note">They are not in the dictionary, so the syllables are a guess.</p>
+          <div id="guesses" class="chips"></div>
+        </div>
+        <div id="yours" hidden>
+          <h2>Your pronunciations</h2>
+          <div id="overrides" class="chips"></div>
+        </div>
+        <button id="add" type="button" class="quiet">Change how a word is said</button>
+      </section>
+
+      <section id="paper" aria-label="Chant sheet" tabindex="-1">
+        <p class="how">
+          Hold the last syllable through each <span class="rest">–</span>. Breathe at each
+          <span class="rest">○</span>, or whenever you need to: the others will carry the line.
+        </p>
+        <div id="sheet"{{lang}}>{{sheet}}</div>
+        {{source}}
+        <p id="empty" hidden>Paste some text and it will appear here, ready to chant.</p>
+      </section>
+      </div>
+      {{about}}
+    </main>
+
+    <section class="player" aria-label="Player">
+      <button id="play" type="button">Chant</button>
+      <button id="read" type="button" class="quiet" hidden>Robot voice</button>
+      <span id="count-in" aria-hidden="true"></span>
+      <label class="tempo">
+        <span>Tempo</span>
+        <input id="bpm" type="range" min="40" max="180" step="2" />
+        <span id="bpm-value" aria-hidden="true"></span>
+      </label>
+      <label class="tone">
+        <span>Note</span>
+        <select id="tone">
+          <option value="0">Drum only</option>
+          <option value="110">Low hum</option>
+          <option value="147">Middle hum</option>
+          <option value="196">High hum</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button id="print" type="button" class="quiet">Print</button>
+        <button id="copy" type="button" class="quiet">Copy sheet</button>
+        <button id="share" type="button" class="quiet">Copy link</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+
+    <dialog id="word" aria-labelledby="word-title">
+      <form method="dialog">
+        <h2 id="word-title">How is this word said?</h2>
+        <label for="spelling">Put a dot or a space between syllables</label>
+        <input id="spelling" autocomplete="off" aria-describedby="count" autocapitalize="none" spellcheck="false" />
+        <p class="note" id="count"></p>
+        <div class="row">
+          <button id="save" value="save">Use this</button>
+          <button id="reset" value="reset" class="quiet">Back to normal</button>
+          <button value="cancel" class="quiet" formnovalidate>Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    {{footer}}
+  </body>
+</html>

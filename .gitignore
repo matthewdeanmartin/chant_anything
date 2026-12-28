@@ -102,3 +102,13 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+
+# JavaScript and the site
+node_modules/
+/_site/
+/js/dist/
+/js/src/generated/
+/js/LICENSE
+/js/cmudict.LICENSE
+.ruff_cache/
+/js/site/generated/

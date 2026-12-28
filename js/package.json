@@ -1,0 +1,53 @@
+{
+  "name": "chant-anything",
+  "version": "0.1.0",
+  "description": "Make any text chantable: one note, one syllable to a beat, no rehearsal.",
+  "keywords": [
+    "buddhism",
+    "chant",
+    "prosody",
+    "syllables",
+    "zen"
+  ],
+  "homepage": "https://matthewdeanmartin.github.io/chant_anything/",
+  "bugs": "https://github.com/matthewdeanmartin/chant_anything/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matthewdeanmartin/chant_anything.git",
+    "directory": "js"
+  },
+  "license": "(MIT AND BSD-2-Clause)",
+  "author": "Matthew Martin",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "cmudict.LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "data": "node scripts/data.mjs",
+    "build": "npm run data && tsc -p tsconfig.build.json",
+    "site": "npm run data && node scripts/site.mjs",
+    "typecheck": "npm run data && tsc --noEmit",
+    "test": "npm run data && node --test \"test/*.test.ts\"",
+    "test:site": "npm run site && node --test \"e2e/*.test.ts\"",
+    "fmt": "prettier --write .",
+    "fmt:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  }
+}

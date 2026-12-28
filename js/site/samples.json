@@ -1,0 +1,71 @@
+[
+  {
+    "slug": "dhammapada",
+    "name": "Dhammapada",
+    "title": "Chant the Dhammapada: the Twin-Verses",
+    "heading": "The Twin-Verses",
+    "description": "The opening of the Dhammapada in F. Max Müller’s translation, laid out so a group can chant it at first sight.",
+    "source": {
+      "name": "The Dhammapada",
+      "author": "F. Max Müller",
+      "role": "translator",
+      "date": "1881",
+      "url": "https://www.gutenberg.org/ebooks/2017",
+      "note": "Verses 1, 2 and 5. Public domain."
+    },
+    "text": "1. All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts. If a man speaks or acts with an evil thought, pain follows him, as the wheel follows the foot of the ox that draws the carriage.\n\n2. All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts. If a man speaks or acts with a pure thought, happiness follows him, like a shadow that never leaves him.\n\n5. For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule."
+  },
+  {
+    "slug": "four-vows",
+    "name": "Four vows",
+    "title": "Chant the Four Vows in English",
+    "heading": "Four vows",
+    "description": "The four bodhisattva vows in plain English, laid out for chanting on one note with a steady drum.",
+    "source": {
+      "name": "The four bodhisattva vows",
+      "note": "Traditional, in this project’s own wording. Use your own group’s version if it has one."
+    },
+    "text": "Beings are numberless;\nI vow to free them.\nDelusions are endless;\nI vow to end them.\nThe teachings are boundless;\nI vow to learn them.\nThe Buddha's way is unsurpassed;\nI vow to live it."
+  },
+  {
+    "slug": "heart-sutra-mantra",
+    "name": "Heart Sutra mantra",
+    "title": "Chant the Heart Sutra mantra: gate gate pāragate",
+    "heading": "The Heart Sutra mantra",
+    "lang": "sa-Latn",
+    "description": "Gate gate pāragate pārasaṃgate bodhi svāhā, split into syllables with a beat for each one.",
+    "source": {
+      "name": "The Heart Sutra",
+      "note": "Traditional Sanskrit."
+    },
+    "text": "Gate gate pāragate\npārasaṃgate\nbodhi svāhā!"
+  },
+  {
+    "slug": "gettysburg",
+    "name": "Gettysburg Address",
+    "title": "Chant the Gettysburg Address",
+    "heading": "The Gettysburg Address",
+    "description": "The opening of Lincoln’s Gettysburg Address, laid out for chanting: one note, one syllable to a beat.",
+    "source": {
+      "name": "The Gettysburg Address",
+      "author": "Abraham Lincoln",
+      "role": "author",
+      "date": "1863-11-19",
+      "note": "The first two sentences. Public domain."
+    },
+    "text": "Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.\n\nNow we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure."
+  },
+  {
+    "slug": "mit",
+    "name": "MIT License",
+    "title": "Chant the MIT License",
+    "heading": "The MIT License",
+    "description": "The complete MIT License, laid out for chanting on one note with a drum and bells. Permission is hereby granted.",
+    "source": {
+      "name": "The MIT License",
+      "url": "https://opensource.org/license/mit",
+      "note": "All three paragraphs, warranty disclaimer included. Add your own copyright line."
+    },
+    "text": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+  }
+]

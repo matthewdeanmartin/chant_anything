@@ -1,0 +1,523 @@
+:root {
+  color-scheme: light dark;
+  --ink: #18231f;
+  --paper: #fbfcfa;
+  --desk: #e9eeea;
+  --faint: #56645e;
+  --rule: #c5cfc9;
+  --edge: #78867f;
+  --mark: #17694f;
+  --on-mark: #fbfcfa;
+  --beat: #ffd35c;
+  --serif: 'Gentium Book Plus', Charter, 'Iowan Old Style', Georgia, serif;
+  --sans: system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e3ebe6;
+    --paper: #131a17;
+    --desk: #0c110f;
+    --faint: #92a39b;
+    --rule: #33403a;
+    --edge: #74847c;
+    --mark: #7fcfae;
+    --on-mark: #0c1a14;
+    --beat: #f1c04a;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+.hidden,
+.chanting .intro {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  margin: 0;
+  clip-path: inset(50%);
+}
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 1rem/1.5 var(--sans);
+}
+.skip {
+  position: absolute;
+  z-index: 2;
+  padding: 0.6rem 1rem;
+  background: var(--paper);
+  transform: translateY(-120%);
+}
+.skip:focus {
+  transform: none;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 2rem;
+  padding: 1.1rem clamp(1rem, 4vw, 3rem) 0;
+}
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+nav a {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+h1,
+.brand {
+  margin: 0;
+  font: 500 1.75rem/1.2 var(--serif);
+}
+.brand a {
+  color: inherit;
+  text-decoration: none;
+}
+.preset .brand,
+.brand:is(p) {
+  font-size: 1.35rem;
+}
+.intro {
+  max-width: 44rem;
+  margin: 0.9rem 0 1.1rem;
+}
+.intro p {
+  margin: 0.2rem 0 0;
+  color: var(--faint);
+}
+h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.note,
+.how {
+  margin: 0;
+  color: var(--faint);
+  font-size: 0.9rem;
+}
+main {
+  padding: 0 clamp(1rem, 4vw, 3rem) 2rem;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(17rem, 24rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+/* Reading pages, and the notes under the tool. */
+.prose {
+  max-width: 44rem;
+}
+main.prose {
+  padding-top: 1.5rem;
+}
+.prose h2 {
+  margin: 1.75rem 0 0.3rem;
+  font: 500 1.3rem/1.3 var(--serif);
+}
+.prose h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.prose p {
+  margin: 0 0 0.6rem;
+}
+.prose dl {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  margin: 0.6rem 0;
+}
+.prose dt {
+  font-weight: 600;
+}
+.prose dd {
+  margin: 0;
+}
+.ledger {
+  padding: 0;
+  list-style: none;
+}
+#editor {
+  display: grid;
+  gap: 0.9rem;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+textarea {
+  width: 100%;
+  height: 15rem;
+  resize: vertical;
+  font: 1.05rem/1.5 var(--serif);
+}
+textarea,
+select,
+dialog input {
+  min-width: 0;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.4rem;
+  background: var(--paper);
+  color: inherit;
+}
+select,
+input,
+button {
+  font: inherit;
+}
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--mark);
+}
+[id$='-value'],
+#count-in {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.settings {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+}
+button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--mark);
+  border-radius: 0.4rem;
+  background: var(--mark);
+  color: var(--on-mark);
+  cursor: pointer;
+}
+button.quiet,
+.chips button {
+  border-color: var(--edge);
+  background: transparent;
+  color: var(--ink);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#add {
+  justify-self: start;
+}
+:focus-visible {
+  outline: 3px solid var(--beat);
+  outline-offset: 2px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+.chips button {
+  padding: 0.25rem 0.65rem;
+  font-family: var(--serif);
+}
+
+#paper {
+  min-height: 24rem;
+  padding: clamp(1.1rem, 4vw, 3rem);
+  border-radius: 0.3rem;
+  background: var(--paper);
+}
+.how {
+  margin-bottom: 1.75rem;
+}
+#sheet {
+  font: clamp(1.25rem, 1rem + 1vw, 1.7rem) / 1.75 var(--serif);
+}
+.stanza {
+  margin-bottom: 1.6em;
+  break-inside: avoid;
+}
+.label {
+  color: var(--faint);
+  font-size: 0.75em;
+}
+.line {
+  margin: 0;
+  padding-left: 1.2em;
+  border-radius: 0.2em;
+  text-indent: -1.2em;
+  scroll-margin: 35vh;
+}
+.word {
+  border-radius: 0.2em;
+  cursor: pointer;
+}
+.word:hover {
+  background: color-mix(in srgb, var(--mark) 14%, transparent);
+}
+.word.guess {
+  text-decoration: underline dotted var(--mark);
+  text-underline-offset: 0.22em;
+}
+.rest,
+.dot {
+  color: var(--mark);
+}
+.now {
+  border-radius: 0.2em;
+  background: var(--beat);
+  box-shadow: 0 0 0 0.12em var(--beat);
+  color: #18231f;
+}
+.grid .marks {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  padding: 0;
+  font-size: clamp(0.55em, calc(20cqi / var(--columns)), 0.95em);
+  text-align: center;
+  text-indent: 0;
+}
+.grid .line {
+  padding: 0;
+}
+#sheet {
+  container-type: inline-size;
+}
+.grid.folded .line {
+  margin-bottom: 0.6em;
+}
+.grid .word {
+  display: contents;
+}
+.grid .beat {
+  border-left: 1px solid var(--rule);
+  border-radius: 0;
+}
+
+.player {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+#play {
+  min-width: 7rem;
+  font-weight: 600;
+}
+.tempo,
+.tone {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.tempo input {
+  width: 9rem;
+}
+#bpm-value {
+  min-width: 2.2em;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+#count-in {
+  min-width: 1em;
+  font-size: 1.4rem;
+}
+#count-in:empty {
+  display: none;
+}
+#status {
+  margin: 0;
+  color: var(--faint);
+}
+#status:empty {
+  display: none;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem);
+  color: var(--faint);
+  font-size: 0.9rem;
+}
+footer p {
+  margin: 0.25rem 0;
+}
+.hidden {
+  user-select: none;
+}
+a {
+  color: var(--mark);
+}
+dialog {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+dialog form {
+  display: grid;
+  gap: 0.8rem;
+}
+dialog input {
+  font: 1.3rem var(--serif);
+}
+
+/* While chanting, only the words matter. */
+.chanting header,
+.chanting #editor,
+.chanting .how,
+.chanting .actions,
+.chanting #source,
+.chanting .about,
+.chanting footer,
+.chanting:not(.reading) #read,
+.reading #play,
+.reading .tone {
+  display: none;
+}
+.chanting main {
+  padding: 0;
+}
+.chanting .columns {
+  display: block;
+}
+.chanting #paper {
+  min-height: calc(100vh - 4rem);
+  padding-block: 18vh 45vh;
+  border-radius: 0;
+}
+.chanting #sheet {
+  max-width: 48rem;
+  margin: 0 auto;
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.4rem);
+}
+.chanting .word {
+  cursor: default;
+}
+.chanting .line:not(.current) {
+  opacity: 0.75;
+}
+
+/* High-contrast modes replace backgrounds, so mark the beat with an outline too. */
+@media (forced-colors: active) {
+  .now {
+    outline: 3px solid Highlight;
+  }
+}
+/* When zoomed in or on a sideways phone, a fixed bar would cover the words. */
+@media (max-height: 30rem) {
+  .player {
+    position: static;
+  }
+  .chanting .player {
+    position: sticky;
+    flex-wrap: nowrap;
+    padding-block: 0.3rem;
+  }
+}
+@media (max-width: 52rem) {
+  .prose dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 1rem;
+  }
+  .prose dd {
+    margin-bottom: 0.6rem;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  textarea {
+    height: 10rem;
+  }
+  .player {
+    gap: 0.35rem 0.8rem;
+    padding-block: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .player button,
+  .player select {
+    padding: 0.35rem 0.7rem;
+  }
+  #play,
+  #read {
+    flex: 1 1 40%;
+  }
+  .tempo input {
+    width: 5rem;
+  }
+  .actions {
+    margin-left: 0;
+  }
+}
+@media print {
+  :root {
+    --ink: #000;
+    --paper: #fff;
+    --desk: #fff;
+    --faint: #444;
+    --rule: #bbb;
+    --edge: #888;
+    --mark: #000;
+  }
+  .skip,
+  header,
+  body:not(.preset) .intro,
+  .intro p,
+  #editor,
+  .player,
+  .about,
+  footer {
+    display: none;
+  }
+  .prose {
+    max-width: none;
+  }
+  main {
+    padding: 0;
+  }
+  .columns {
+    display: block;
+  }
+  #paper {
+    padding: 0;
+  }
+  #sheet {
+    font-size: 17pt;
+  }
+  .word.guess {
+    text-decoration: none;
+  }
+}
