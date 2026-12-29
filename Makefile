@@ -93,7 +93,7 @@ audit:
 .PHONY: lint-actions actions-lock actions-lock-verify
 lint-actions:
 	go run $(ACTIONLINT) $(wildcard .github/workflows/*.yml)
-	uvx $(ZIZMOR) --offline --min-confidence medium .github/workflows
+	uvx $(ZIZMOR) --offline .github/workflows
 
 actions-lock:
 	gh actions-lock --no-interactive
